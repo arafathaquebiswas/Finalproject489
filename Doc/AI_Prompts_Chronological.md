@@ -9,8 +9,8 @@ One line per record. The full text of each one is in [AI_Prompts_Complete.md](AI
 - **Source:** the Claude Code conversation files stored on my MacBook (`~/.claude/projects/`), for the
   SafeStitch project folders. I did not retype or rewrite any prompt. The text is exactly what I typed or
   pasted, including my spelling mistakes.
-- **Included:** every message I wrote to Claude (90 prompts) and my answers to Claude's
-  multiple-choice questions (10 answers): 100 records in total.
+- **Included:** every message I wrote to Claude (91 prompts) and my answers to Claude's
+  multiple-choice questions (10 answers): 101 records in total.
 - **Left out:** Claude's replies, tool output and automatic system messages (for example Claude Code's own
   "summarise this conversation" jobs and browser-extension instructions). Claude's replies are summarised
   in [AI_Prompts/Failed_Attempts.md](AI_Prompts/Failed_Attempts.md) where they matter.
@@ -128,6 +128,7 @@ One line per record. The full text of each one is in [AI_Prompts_Complete.md](AI
 | P120 | 11 Dec 2026, 16:32 | 5 | Answer | Git, GitHub and submission | 895 chars | Your questions have been answered: "Which local folder is your CSE489 final project to push to Finalproject489 (master)? SafeStitch-Business… |
 | P121 | 11 Dec 2026, 17:02 | 5 | Prompt | Documentation and diagrams | 13,777 chars | Update my CSE489 final project AI declaration and documentation according to my instructor's mandatory submission requirements. **Name:** Ar… |
 | P122 | 11 Dec 2026, 17:34 | 5 | Answer | Documentation and diagrams | 922 chars | Your questions have been answered: "Your records disagree about ChatGPT. On 5 Dec you answered Claude 'I did not use ChatGPT', but the 50% m… |
+| P123 | 11 Dec 2026, 17:54 | 5 | Prompt | Documentation and diagrams | 91 chars | Ai declaration with all prompts and documents should be present with source in /Doc folder. |
 
 ## Times Claude's usage limit stopped my work
 

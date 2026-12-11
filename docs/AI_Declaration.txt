@@ -1,0 +1,315 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name: Arafat Haque Biswas
+Student ID: 24241325
+Assignment: CSE489 (Mobile App Development) - Final Project:
+            SafeStitch Business
+Date: 11 December 2026
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[X] ChatGPT
+[ ] GitHub Copilot
+[ ] Google Gemini
+[X] Claude
+[ ] Cursor
+[ ] Other: ________________
+
+Note: I used Claude through Claude Code, Anthropic's coding
+assistant, in VS Code on my MacBook. I used ChatGPT (OpenAI)
+in my browser.
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[X] Learning/understanding concepts
+[X] Debugging my code
+[X] Generating code snippets
+[X] Writing text content
+[X] Design/styling ideas
+[ ] Image generation
+[X] Other: Source code generation, backend development,
+           API integration, testing, debugging,
+           documentation and GitHub assistance.
+
+Note: Claude generated most of the full source code, not only
+snippets. I did not use any AI image generator. The wireflow
+and ER diagrams for my earlier milestones were made by Claude
+as diagram files (draw.io, SVG, PNG and PDF).
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Briefly describe what you used AI for and how:
+
+3.1 How I used each tool
+
+I used Claude for almost all of the technical work. I told
+Claude what I wanted in my own words, and Claude wrote and
+changed the Kotlin (Android) and Python/Django (server) code,
+the database migrations, the automated tests, the development
+scripts and most of the documents. Claude also ran the builds
+and the tests. On 11 December I connected my phone by USB and
+gave Claude permission to install and test the app on it.
+Claude drove the app on my phone while I helped with the
+camera tests by pointing my phone at QR codes and barcodes.
+
+I used ChatGPT only for planning and for improving my prompts.
+When I felt that my prompt was not clear enough, I asked
+ChatGPT to help me organise my requirements into a clearer and
+more detailed prompt, and then I gave that prompt to Claude.
+ChatGPT did not write the app's code and did not debug it. My
+ChatGPT chats are stored in my ChatGPT account, not on my
+computer, so they are not in my prompt records yet (see
+Doc/AI_Prompts/ChatGPT_Prompts.md).
+
+The finished app has no AI features. It does not send any
+business, customer or safety data to an AI service.
+
+3.2 How my project developed
+
+- My project started as SafeStitch, a safety inspection app
+  for garment factories (equipment, fire and electrical
+  checks, hazards).
+- 15 Nov: I used Claude to study my app and draw the
+  wireflow diagrams, and then an ER diagram. Claude also
+  fixed a build error (missing debug keystore).
+- 30 Nov: I tested the app on my phone. QR scanning did not
+  work and the user roles were not what I wanted, so I asked
+  Claude to add roles and hazard reporting. I also asked many
+  questions to understand my own app.
+- 1 Dec: I added Campus Navigator (indoor navigation on
+  building blueprints with live location). I also removed
+  the Google Gemini AI feature of the earlier app completely.
+- 5-6 Dec: Claude found and fixed problems in a code audit,
+  I submitted my 50% milestone, and I tested live location
+  on my real phone.
+- 10-11 Dec: I wrote a new brief with 13 features for
+  SafeStitch Business, a business management app for a
+  garment company with two safety workflows. Claude built
+  this final app in a new folder: one Android app and one
+  Django server. Then I tested it on my phone, fixed the
+  problems with Claude and pushed it to my GitHub repository.
+- In total I spent about three weeks developing, testing and
+  improving the project.
+
+3.3 One prompt was often not enough
+
+Many features needed four or five prompts, or more. Even my
+long, detailed prompts did not always give a working result
+the first time.
+- QR code and barcode scanning took me almost a full week in
+  total. On 30 Nov the scanner did not work on my phone or on
+  my laptop (P014, P018, P019). Claude explained that the
+  emulator camera is fake, so a QR code I hold up never
+  reaches the app. When I tested the final app on 11 Dec,
+  barcodes were not read at all, a website QR code got the
+  wrong message, an old error stayed on screen and there was
+  no way to print a label. All of these were fixed and tested
+  on my phone.
+- Live location needed P043, P044, P045 and P072, and it
+  still did not work reliably on my real phone.
+- I sent the same 13,190-character wireflow prompt twice
+  (P002 and P005), asked some questions again (P027, P028),
+  and sent "complited your work" (P016, P071, P113) and "do
+  your work again" (P101) when I was not sure the work was
+  finished.
+- My Claude usage limit stopped my work several times: a
+  weekly limit on 15 Nov and 6 Dec, and a 5-hour limit on
+  5 Dec and twice on 11 Dec. Sometimes this happened in the
+  middle of a problem, and I had to wait before I could
+  continue.
+
+3.4 Problems during development
+
+- Emulator and phone: some features worked on the emulator
+  but failed on my physical Android phone (QR scanning on
+  30 Nov, live location on 5 Dec). On 11 Dec, testing on my
+  Redmi Note 13 found 17 problems that the automated tests and
+  the emulator had not shown.
+- Camera: the app closed (crashed) when the camera
+  permission was refused and I tapped "Take photo". After
+  this was fixed, there was still no way back to the camera
+  after a permanent refusal. Both were fixed.
+- APK builds: after each fix the app was rebuilt, installed
+  again on my phone and tested again.
+- My MacBook: it sometimes froze, crashed or became
+  completely unresponsive while building the app and running
+  the emulator. On 11 Dec it had only about 4 GB of free
+  storage, and a second emulator could not start because of
+  this.
+- API and server connection: my phone reaches the server on
+  my Mac only when the Mac's address is set in the app and in
+  the server settings. Once I typed a label as part of a demo
+  password (my own mistake, P085). The development script gave
+  an error when I stopped it (P105), and live updates were
+  dropped every few seconds because of a Redis timeout. Claude
+  fixed both.
+- Offline saving: phone testing found a serious bug. When a
+  form was opened again, the server treated the new entry as a
+  repeat and silently saved nothing, while the app said
+  "Recorded". Claude fixed it, and I saw two cash entries in a
+  row saved correctly on my phone.
+- Signing: my release build stops because I have not created
+  my upload key yet (P102, P103).
+
+3.5 Features I could not complete
+
+I tried live location tracking, real-time movement on maps
+and indoor navigation in Campus Navigator (1-5 Dec), and I
+tried 3D map views myself outside my Claude Code
+conversations. I could not make them work reliably on a real
+phone, so they are NOT part of my final submission. Phone push
+notifications (they need a Firebase project), calls over
+mobile data (they need a production LiveKit server), calls
+between two real phones, and a signed release build are also
+not finished. All limitations are listed in
+Doc/Known_Limitations.md.
+
+3.6 What I learned
+
+- A feature is not finished until it works on a real phone.
+- A clear prompt with the exact error text works much better
+  than "not working".
+- Permissions must be checked on the server, not only hidden
+  in the app.
+- A "success" message can hide a bug, so I must check the
+  saved data too.
+- It is better to leave out a feature than to show one that
+  does not work.
+- I asked Claude many questions about my own code (39 of my
+  prompt records) so that I can explain it in my viva.
+
+3.7 Where my prompts and documents are
+
+Every prompt I sent to Claude for this project, with its full
+text, is in the /Doc folder (101 records: 91 prompts and 10
+answers to Claude's questions). The source is the Claude Code
+conversation files on my MacBook (~/.claude/projects/). I did
+not rewrite any prompt. One demo password was redacted.
+Missing records (9-13 Nov, 16-29 Nov and my ChatGPT chats) are
+listed in Doc/AI_Prompts_Chronological.md. A full list of the
+documents is in Doc/README.md, and a more detailed account is
+in Doc/AI_Usage_Detailed.md.
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+Claude wrote or changed most of the files in this repository.
+The full list, with what Claude did in each file, is in
+Doc/AI_Assisted_Files.md. ChatGPT did not write any file.
+("android/.../business/" below is short for
+android/app/src/main/java/com/safestitch/business/.)
+
+File: android/.../business/AppCore.kt
+      Section: app start, sign-in state, sign-out, badges
+File: android/.../business/data/Api.kt
+      Section: server connection (OkHttp) and error messages
+File: android/.../business/data/Session.kt
+      Section: encrypted sign-in token, roles and permissions
+File: android/.../business/data/Local.kt
+      Section: Room database (outbox, inspection drafts, cache)
+File: android/.../business/data/Format.kt, Json.kt
+      Section: money and date formats, JSON helpers
+File: android/.../business/sync/Outbox.kt
+      Section: offline queue and sending (WorkManager)
+File: android/.../business/realtime/EventSocket.kt
+      Section: live updates over WebSocket
+File: android/.../business/notify/Notify.kt
+      Section: phone notifications and optional push (FCM)
+File: android/.../business/calls/CallScreen.kt
+      Section: voice and video calls (LiveKit)
+File: android/.../business/ui/Nav.kt
+      Section: screens, back stack, role-based home tiles
+File: android/.../business/ui/AuthScreens.kt
+      Section: sign-in, demo accounts, server address, setup
+File: android/.../business/ui/SafetyScreens.kt
+      Section: QR/barcode scanner, labels, inspections, hazards
+File: android/.../business/ui/Components.kt
+      Section: shared UI, camera photos, charts, downloads
+File: android/.../business/ui/CrmScreens.kt
+      Section: buyers and meetings
+File: android/.../business/ui/OrderScreens.kt
+      Section: catalogue and orders
+File: android/.../business/ui/OpsScreens.kt
+      Section: purchasing, stock, production, dispatch
+File: android/.../business/ui/MoneyScreens.kt
+      Section: invoices, payments, cashbook, expenses
+File: android/.../business/ui/DashboardScreens.kt
+      Section: dashboards, records, Excel sheets
+File: android/.../business/ui/ChatScreens.kt
+      Section: buyer and team conversations
+File: android/.../business/ui/AdminScreens.kt
+      Section: businesses, staff and roles, audit, inbox
+File: android/.../business/ui/Theme.kt
+      Section: colours and theme
+File: android/app/build.gradle.kts,
+      android/gradle/libs.versions.toml,
+      android/app/src/main/AndroidManifest.xml
+      Section: build setup, libraries, permissions
+File: android/app/src/test/java/com/safestitch/business/
+      (5 test files)
+      Section: 31 Android unit tests
+File: backend/core/ (access.py, auth.py, models.py,
+      views.py, files.py, money.py, realtime.py and others)
+      Section: roles and permissions, sign-in tokens, file
+      storage, decimal money, live events
+File: backend/crm/ (meetings.py, models.py, views.py)
+      Section: buyers, notes, meetings with clash checks
+File: backend/orders/services.py
+      Section: orders, revisions, safe decisions
+File: backend/supply/services.py
+      Section: purchasing, suppliers, stock, average cost
+File: backend/production/services.py
+      Section: production stages, dispatch, returns
+File: backend/sales/services.py
+      Section: invoices, payments, credit notes, statements
+File: backend/finance/ (services.py, reports.py)
+      Section: capital, cashbook, profit
+File: backend/comms/ (services.py, calls.py, consumers.py)
+      Section: messaging, calls, WebSocket
+File: backend/notify/ (service.py, push.py)
+      Section: inbox, notification settings, push
+File: backend/analytics/ (dashboards.py, excel.py,
+      exports.py)
+      Section: dashboards, Excel upload, posting, exports
+File: backend/safety/services.py
+      Section: QR code lookup, inspections, hazard workflow
+File: backend/*/migrations/ (17 files)
+      Section: database tables, checklist seed data
+File: backend/config/settings.py
+      Section: server settings, database, Redis, LiveKit
+File: backend/core/management/commands/seed_dev.py,
+      run_scheduler.py
+      Section: demo data, reminders and background jobs
+File: backend/tests/ (14 files)
+      Section: 50 server tests
+File: scripts/dev.sh, scripts/create-upload-key.sh
+      Section: development command, release key script
+File: README.md, AI-USE.md, docs/*.md
+      Section: project documents and test reports
+File: Doc/ (all files)
+      Section: this declaration, prompt records and
+      submission documents
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: _______________________
+Date: ___________________________
+
+============================================================
+Save as: docs/AI_Declaration.txt
+============================================================

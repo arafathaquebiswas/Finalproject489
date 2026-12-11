@@ -114,6 +114,8 @@ from the emulator. Release builds: see [docs/RELEASE.md](docs/RELEASE.md).
 - [docs/RELEASE.md](docs/RELEASE.md): release signing, server deployment, backups and restore
 - [docs/FINAL-REPORT.md](docs/FINAL-REPORT.md): what is implemented, what was tested, and what still needs credentials or devices
 - [AI-USE.md](AI-USE.md): how AI assistance was used
+- [Doc/](Doc/README.md): my AI declaration ([Doc/AI_Declaration.txt](Doc/AI_Declaration.txt), also in
+  [docs/AI_Declaration.txt](docs/AI_Declaration.txt)), every AI prompt with its source, and the submission documents
 
 Secrets never go in this repository. `.env` files, keystores, `signing.properties`, `fcm.local.properties`
 and service-account files are git-ignored. Release signing reads the Keychain.

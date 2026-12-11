@@ -2,7 +2,7 @@
 
 All of these prompts were sent to **Claude** through **Claude Code** (Anthropic's coding assistant), which read and changed the project files, ran the builds and tests, and drove the emulator and my phone. The full text of every prompt is in [../AI_Prompts_Complete.md](../AI_Prompts_Complete.md).
 
-100 records: 90 prompts and 10 answers to Claude's questions.
+101 records: 91 prompts and 10 answers to Claude's questions.
 
 | Purpose | Records |
 |---|---|
@@ -12,7 +12,7 @@ All of these prompts were sent to **Claude** through **Claude Code** (Anthropic'
 | Running, installing and testing | 8 |
 | Removing a feature | 1 |
 | Questions to understand my own app (viva preparation) | 39 |
-| Documentation and diagrams | 5 |
+| Documentation and diagrams | 6 |
 | Git, GitHub and submission | 9 |
 | Short follow-ups (asking Claude to continue or finish) | 5 |
 
@@ -136,6 +136,7 @@ All of these prompts were sent to **Claude** through **Claude Code** (Anthropic'
 | P070 | 05 Dec 10:14 | Claude, thank you. I approve the next steps, with the following requirements. ### 1. Wireflow Diagram Please update the 01 wireflow diagram to match the latest application. - Prese… |
 | P121 | 11 Dec 17:02 | Update my CSE489 final project AI declaration and documentation according to my instructor's mandatory submission requirements. **Name:** Arafat Haque Biswas **Student ID:** 242413… |
 | P122 | 11 Dec 17:34 | Your questions have been answered: "Your records disagree about ChatGPT. On 5 Dec you answered Claude 'I did not use ChatGPT', but the 50% milestone's AI-USE.md says ChatGPT helped… |
+| P123 | 11 Dec 17:54 | Ai declaration with all prompts and documents should be present with source in /Doc folder. |
 
 ## Git, GitHub and submission
 

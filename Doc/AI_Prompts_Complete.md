@@ -9,8 +9,8 @@ This file has the full text of every prompt I sent to Claude (Claude Code) for t
 - **Source:** the Claude Code conversation files stored on my MacBook (`~/.claude/projects/`), for the
   SafeStitch project folders. I did not retype or rewrite any prompt. The text is exactly what I typed or
   pasted, including my spelling mistakes.
-- **Included:** every message I wrote to Claude (90 prompts) and my answers to Claude's
-  multiple-choice questions (10 answers): 100 records in total.
+- **Included:** every message I wrote to Claude (91 prompts) and my answers to Claude's
+  multiple-choice questions (10 answers): 101 records in total.
 - **Left out:** Claude's replies, tool output and automatic system messages (for example Claude Code's own
   "summarise this conversation" jobs and browser-extension instructions). Claude's replies are summarised
   in [AI_Prompts/Failed_Attempts.md](AI_Prompts/Failed_Attempts.md) where they matter.
@@ -2926,7 +2926,7 @@ equitment part where in my code
 
 ## Phase 5 · 10–11 Dec 2026 · SafeStitch Business (the final project): build, physical-phone testing, GitHub and this documentation
 
-24 records.
+25 records.
 
 
 ### P099 · 10 Dec 2026, 20:30 · Prompt · Questions to understand my own app (viva preparation)
@@ -3726,3 +3726,15 @@ Conversation `cabff9e1`
 ~~~~text
 Your questions have been answered: "Your records disagree about ChatGPT. On 5 Dec you answered Claude 'I did not use ChatGPT', but the 50% milestone's AI-USE.md says ChatGPT helped you plan and review your instructions to Claude. No ChatGPT chats are stored on this Mac. For the CSE489 final project declaration, which is true?"="Only for planning and prompts", "There's no record of trying 3D map views. The records show live location, GPS and step-based movement, and indoor blueprint navigation in Campus Navigator (1–5 Dec); the only '3D' was the emulator's fake camera room. Did you try 3D map views?"="Yes, outside these records", "These statements in your brief can't be checked against any record. Which are true, so I write them in your declaration? (Unticked ones are left out.)"="MacBook froze or crashed, About a week on QR/barcode, About three weeks in total". You can now continue with these answers in mind.
 ~~~~
+
+
+### P123 · 11 Dec 2026, 17:54 · Prompt · Documentation and diagrams
+
+Conversation `d224a324`
+
+~~~~text
+Ai declaration with all prompts and documents should be present with source in /Doc folder.
+~~~~
+
+Attached to this prompt: my instructor's blank declaration template, kept unchanged as
+[AI_DECLARATION_SIMPLE.txt](AI_DECLARATION_SIMPLE.txt).
