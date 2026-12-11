@@ -144,7 +144,7 @@ the live event and (if Firebase is set up) a push. If push fails, the inbox entr
 20. **Why is live location not in the app?** It did not work reliably indoors on a real phone, so I left it out
     instead of showing something that does not work.
 21. **How did you use AI?** Claude wrote most of the code from my prompts and tested it with me; ChatGPT helped
-    me plan and improve my prompts. Everything is in [AI_Declaration.txt](AI_Declaration.txt).
+    me improve my prompts and understand errors. Everything is in [AI_Declaration.txt](AI_Declaration.txt).
 22. **How would you add a new field, for example a buyer's website?** Add it to `BuyerAccount` in
     `backend/crm/models.py`, run `python manage.py makemigrations crm` and `migrate`, return it in
     `account_payload` and accept it in `buyer_detail` (`backend/crm/views.py`), then show and edit it in

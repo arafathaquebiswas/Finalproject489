@@ -2,12 +2,13 @@
 
 ## How I used ChatGPT
 
-I used ChatGPT (OpenAI) only for **planning** and for **improving the prompts I gave to Claude**. When I
-felt my prompt was not clear enough, I asked ChatGPT to help me organise my requirements and write a
-clearer, more detailed instruction, which I then gave to Claude.
+I used ChatGPT (OpenAI) for **planning**, for **improving the prompts I gave to Claude**, and for
+**understanding errors and finding possible solutions**. When I felt my prompt was not clear enough, or I
+could not explain a problem properly, I asked ChatGPT to help me understand it and write a clearer, more
+detailed instruction, which I then gave to Claude.
 
-I did **not** use ChatGPT to write the app's source code or to debug errors. Claude (through Claude Code)
-wrote and changed the code, and fixed the errors.
+I did **not** use ChatGPT to write the app's source code. Claude (through Claude Code) wrote and changed the
+code and made the fixes in my project.
 
 ## Records
 
@@ -32,5 +33,5 @@ To add them, I will:
 
 On 5 Dec 2026, when Claude asked me for my 50% milestone's AI-USE.md, I answered "I did not use ChatGPT"
 (record P077). The milestone's final AI-USE.md says ChatGPT helped me plan the milestone and review my
-instructions to Claude. For this final declaration I have confirmed that I used ChatGPT only for planning
-and for improving my prompts.
+instructions to Claude. For this final declaration I have confirmed that I used ChatGPT for planning,
+improving my prompts and understanding errors, but not for writing the app's code.

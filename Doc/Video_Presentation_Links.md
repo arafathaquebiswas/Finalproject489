@@ -32,7 +32,7 @@ part, say which role I am signed in as.
 10. **Limitations (be honest):** phone push needs Firebase, calls over mobile data need a production LiveKit
     server, purchasing was tested only by automated tests, and live location and indoor navigation are not in
     the final app.
-11. **AI use:** I used Claude for most of the code and ChatGPT to improve my prompts; the full declaration and
+11. **AI use:** I used Claude for most of the code and ChatGPT to improve my prompts and understand errors; the full declaration and
     every prompt are in the `Doc/` folder.
 
 ## Before recording

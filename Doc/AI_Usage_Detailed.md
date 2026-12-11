@@ -7,8 +7,9 @@ project I write what I wanted, how Claude helped, what went wrong and where it s
 (P001, P002, …) point to the full text in [AI_Prompts_Complete.md](AI_Prompts_Complete.md). Test results
 come from [FINAL-REPORT.md](FINAL-REPORT.md) and [DEVICE-TEST-REPORT.md](DEVICE-TEST-REPORT.md).
 
-**About ChatGPT:** I used ChatGPT only for planning and for improving my prompts to Claude. It did not write or
-debug code, so it appears below only where planning was involved. My ChatGPT chats are not on my computer (see
+**About ChatGPT:** I used ChatGPT for planning, for improving my prompts to Claude, and for understanding errors
+and finding possible solutions when I could not explain a problem well. It did not write the app's code; Claude
+made all the code changes. My ChatGPT chats are not on my computer (see
 [AI_Prompts/ChatGPT_Prompts.md](AI_Prompts/ChatGPT_Prompts.md)).
 
 **Status words:** *Works, tested on my phone* means it was checked on my Redmi Note 13 on 11 December 2026.
@@ -288,6 +289,8 @@ debug code, so it appears below only where planning was involved. My ChatGPT cha
 
 - **How Claude helped:** I pasted error messages (P007, P102, P103, P105) and described problems in my own
   words (P018, P037, P043). The app shows server errors as readable messages instead of crashing.
+- **How ChatGPT helped:** when I could not understand an error or explain it properly, I asked ChatGPT what it
+  meant and what the possible solutions were, and then gave Claude a clearer prompt.
 - **Lesson:** pasting the exact error worked much better than writing "not working".
 
 ## 32. Application builds and APK generation

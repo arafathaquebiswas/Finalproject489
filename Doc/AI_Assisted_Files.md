@@ -6,8 +6,8 @@ This is the full list behind section 4 of my [AI declaration](AI_Declaration.txt
 
 **How the files were made.** Claude (through Claude Code) generated or changed **most of the files in this
 repository**, following my written brief (P100) and my later prompts. I directed the work, reported problems
-and tested the app on my phone together with Claude. ChatGPT did not write any file. It only helped me plan and
-improve my prompts.
+and tested the app on my phone together with Claude. ChatGPT did not write any file. It helped me plan, improve my
+prompts and understand errors.
 
 **Where to check.** Every path below exists in this repository (checked with `git ls-files` on 11 December
 2026). "Fixed on 11 Dec" refers to the numbered problems in [DEVICE-TEST-REPORT.md](DEVICE-TEST-REPORT.md)

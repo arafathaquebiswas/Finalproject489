@@ -36,155 +36,174 @@ in my browser.
            API integration, testing, debugging,
            documentation and GitHub assistance.
 
-Note: Claude generated most of the full source code, not only
-snippets. I did not use any AI image generator. The wireflow
-and ER diagrams for my earlier milestones were made by Claude
-as diagram files (draw.io, SVG, PNG and PDF).
 
 ------------------------------------------------------------
 3. DESCRIPTION OF AI USE
 ------------------------------------------------------------
 Briefly describe what you used AI for and how:
 
-3.1 How I used each tool
+My idea and my part
 
-I used Claude for almost all of the technical work. I told
-Claude what I wanted in my own words, and Claude wrote and
-changed the Kotlin (Android) and Python/Django (server) code,
-the database migrations, the automated tests, the development
-scripts and most of the documents. Claude also ran the builds
-and the tests. On 11 December I connected my phone by USB and
-gave Claude permission to install and test the app on it.
-Claude drove the app on my phone while I helped with the
-camera tests by pointing my phone at QR codes and barcodes.
+The idea for SafeStitch Business was mine. I wanted one app
+that helps a garment company run its businesses and also keeps
+its factories safer. I researched what a garment business
+needs and decided which features I wanted: buyers and
+meetings, orders, stock, production, invoices, cash and
+profit, chat and calls, notifications, Excel, and two safety
+workflows (equipment inspections with QR codes, and hazard
+reports). My work was explaining what I wanted, testing the
+app again and again, finding what was wrong, explaining it to
+Claude, and deciding what to keep and what to leave out.
 
-I used ChatGPT only for planning and for improving my prompts.
-When I felt that my prompt was not clear enough, I asked
-ChatGPT to help me organise my requirements into a clearer and
-more detailed prompt, and then I gave that prompt to Claude.
-ChatGPT did not write the app's code and did not debug it. My
-ChatGPT chats are stored in my ChatGPT account, not on my
-computer, so they are not in my prompt records yet (see
-Doc/AI_Prompts/ChatGPT_Prompts.md).
+How I used Claude and ChatGPT
 
-The finished app has no AI features. It does not send any
-business, customer or safety data to an AI service.
+I mainly used Claude, through Claude Code in VS Code on my
+MacBook. Claude wrote most of the code: the Android app in
+Kotlin and Jetpack Compose, the Django server, the database
+migrations, the tests and most of the documents. It also ran
+the builds and tests and helped me find and fix errors.
 
-3.2 How my project developed
+Sometimes I felt my prompt was not clear enough, or I could
+not explain the problem properly. Then I used ChatGPT to
+improve my prompt, to understand the error and to find
+possible solutions. After that I gave the better instructions
+to Claude. I did not use ChatGPT to write the app's code. My
+ChatGPT chats are in my ChatGPT account, not on my computer,
+so they are not in my prompt records yet.
 
-- My project started as SafeStitch, a safety inspection app
-  for garment factories (equipment, fire and electrical
-  checks, hazards).
-- 15 Nov: I used Claude to study my app and draw the
-  wireflow diagrams, and then an ER diagram. Claude also
-  fixed a build error (missing debug keystore).
-- 30 Nov: I tested the app on my phone. QR scanning did not
-  work and the user roles were not what I wanted, so I asked
-  Claude to add roles and hazard reporting. I also asked many
-  questions to understand my own app.
-- 1 Dec: I added Campus Navigator (indoor navigation on
-  building blueprints with live location). I also removed
-  the Google Gemini AI feature of the earlier app completely.
-- 5-6 Dec: Claude found and fixed problems in a code audit,
-  I submitted my 50% milestone, and I tested live location
-  on my real phone.
-- 10-11 Dec: I wrote a new brief with 13 features for
-  SafeStitch Business, a business management app for a
-  garment company with two safety workflows. Claude built
-  this final app in a new folder: one Android app and one
-  Django server. Then I tested it on my phone, fixed the
-  problems with Claude and pushed it to my GitHub repository.
-- In total I spent about three weeks developing, testing and
-  improving the project.
+The final app has no AI features and sends no data to any AI
+service.
 
-3.3 One prompt was often not enough
+It was not one prompt
 
-Many features needed four or five prompts, or more. Even my
-long, detailed prompts did not always give a working result
-the first time.
-- QR code and barcode scanning took me almost a full week in
-  total. On 30 Nov the scanner did not work on my phone or on
-  my laptop (P014, P018, P019). Claude explained that the
-  emulator camera is fake, so a QR code I hold up never
-  reaches the app. When I tested the final app on 11 Dec,
-  barcodes were not read at all, a website QR code got the
-  wrong message, an old error stayed on screen and there was
-  no way to print a label. All of these were fixed and tested
-  on my phone.
-- Live location needed P043, P044, P045 and P072, and it
-  still did not work reliably on my real phone.
-- I sent the same 13,190-character wireflow prompt twice
-  (P002 and P005), asked some questions again (P027, P028),
-  and sent "complited your work" (P016, P071, P113) and "do
-  your work again" (P101) when I was not sure the work was
-  finished.
-- My Claude usage limit stopped my work several times: a
-  weekly limit on 15 Nov and 6 Dec, and a 5-hour limit on
-  5 Dec and twice on 11 Dec. Sometimes this happened in the
-  middle of a problem, and I had to wait before I could
-  continue.
+Using AI did not mean the app was made with one prompt. I
+worked on it for almost three weeks. For most features it went
+like this: I gave a prompt, Claude changed the code, I built
+and installed the app, I tested it, something did not work,
+and I explained it again. For some features I explained the
+same thing four or five times in different ways, and even
+then it did not always work. A few times my Claude usage limit
+ran out before the problem was solved (15 Nov, 5 Dec, 6 Dec
+and twice on 11 Dec), and I just had to wait.
 
-3.4 Problems during development
+Some real examples from my prompts. They are copied exactly,
+with my spelling mistakes, from my Claude Code records:
 
-- Emulator and phone: some features worked on the emulator
-  but failed on my physical Android phone (QR scanning on
-  30 Nov, live location on 5 Dec). On 11 Dec, testing on my
-  Redmi Note 13 found 17 problems that the automated tests and
-  the emulator had not shown.
-- Camera: the app closed (crashed) when the camera
-  permission was refused and I tapped "Take photo". After
-  this was fixed, there was still no way back to the camera
-  after a permanent refusal. Both were fixed.
-- APK builds: after each fix the app was rebuilt, installed
-  again on my phone and tested again.
-- My MacBook: it sometimes froze, crashed or became
-  completely unresponsive while building the app and running
-  the emulator. On 11 Dec it had only about 4 GB of free
-  storage, and a second emulator could not start because of
-  this.
-- API and server connection: my phone reaches the server on
-  my Mac only when the Mac's address is set in the app and in
-  the server settings. Once I typed a label as part of a demo
-  password (my own mistake, P085). The development script gave
-  an error when I stopped it (P105), and live updates were
-  dropped every few seconds because of a Redis timeout. Claude
-  fixed both.
-- Offline saving: phone testing found a serious bug. When a
-  form was opened again, the server treated the new entry as a
-  repeat and silently saved nothing, while the app said
-  "Recorded". Claude fixed it, and I saw two cash entries in a
-  row saved correctly on my phone.
-- Signing: my release build stops because I have not created
-  my upload key yet (P102, P103).
+Example 1: QR scanning (this took me almost a full week)
+- P014, 30 Nov: "run my full project i see some of not
+  working  in my ph. like qr not working also use not define
+  like admin , garmence employeer,security user base not
+  currently ..."
+  Claude added the user roles I asked for, but the scanner
+  still did not work for me.
+- P018, 30 Nov: "what happend why my qr code scenear not work
+  mobile ?or laptop"
+  Claude explained that the emulator's camera is fake, so a
+  QR code I hold up never reaches the app. I did not know
+  that before.
+- P019, 30 Nov: "use the qr code and cheack work or not i
+  think not work random qr not dected not give any answer
+  also"
+- P109, 11 Dec: a long, detailed prompt asking Claude to test
+  everything on my real phone, including QR and barcode
+  scanning. This found that barcodes were not read at all, a
+  website QR code got the wrong message, and the app crashed
+  when the camera permission was refused. Claude fixed these,
+  and now QR codes and barcodes work on my phone.
 
-3.5 Features I could not complete
+Example 2: live location (in the end it did not work)
+- P043, 1 Dec: "i can't find live movemenet neat the fir exit"
+- P044, 1 Dec: "admin provide this type of layout fire exit or
+  emargency exit flor wise empoyee or members when open app
+  live show where is currently he is near fire exit or
+  emargenly road"
+- P045, 1 Dec: "but not show near the exit point not show the
+  derection like google show near dectination if miss any
+  road then automatic show what is the next way"
+  Claude added directions and rerouting, and it worked on the
+  emulator.
+- P072, 5 Dec: "... also i see the live location arrow fix
+  point move 360 degree but not go forword and back word"
+  On my real phone the arrow turned, but the dot did not move
+  properly. Claude changed it to use step counting and tested
+  it on the emulator again, but I still could not make it work
+  reliably on my phone indoors. So I left it out.
 
-I tried live location tracking, real-time movement on maps
-and indoor navigation in Campus Navigator (1-5 Dec), and I
-tried 3D map views myself outside my Claude Code
-conversations. I could not make them work reliably on a real
-phone, so they are NOT part of my final submission. Phone push
-notifications (they need a Firebase project), calls over
-mobile data (they need a production LiveKit server), calls
-between two real phones, and a signed release build are also
-not finished. All limitations are listed in
-Doc/Known_Limitations.md.
+Example 3: my own mistakes
+- P085: I told Claude "wrong password", but I had typed the
+  label "demo.admin.password=" as part of the password.
+- P102: "zsh: permission denied: scripts/create-upload-key.sh"
+  I was running the script in my old project folder, not in
+  the new one.
+- P104: "do your self also add some demo id and pass". After
+  this, I can sign in by tapping a demo account.
 
-3.6 What I learned
+Example 4: pasting the exact error worked best
+- P007, 15 Nov: I pasted the whole Gradle error ("Keystore
+  file '.../debug.keystore' not found"). Claude fixed the build
+  quickly. After that I tried to paste exact errors instead of
+  only writing "not working".
 
-- A feature is not finished until it works on a real phone.
-- A clear prompt with the exact error text works much better
-  than "not working".
-- Permissions must be checked on the server, not only hidden
-  in the app.
-- A "success" message can hide a bug, so I must check the
-  saved data too.
-- It is better to leave out a feature than to show one that
-  does not work.
-- I asked Claude many questions about my own code (39 of my
-  prompt records) so that I can explain it in my viva.
+Emulator and my real phone
 
-3.7 Where my prompts and documents are
+Many times the app worked on the Android emulator but not as
+expected on my physical phone. On 11 Dec I gave Claude access
+to my phone (P108: "i give you full access my mobile phn and
+my macbook you can do then if yes then do that"). Testing on
+my Redmi Note 13 found 17 problems that the emulator and the
+automated tests had not shown. The worst one: when a form was
+opened again, the app said "Recorded" but the server silently
+saved nothing. Every fix was rebuilt, installed again and
+tested again on my phone.
+
+Hardware problems
+
+My MacBook sometimes froze or crashed while Android Studio,
+the emulator, the build and the server were running together.
+Storage was also a problem: on 11 Dec only about 4 GB was
+free, and a second emulator could not start.
+
+What works, what partly works, and what I could not do
+
+Works and tested on my phone (11 Dec):
+- sign-in and role-based access for all 5 roles
+- buyers, meetings, orders, production and dispatch
+- invoices, payments, cashbook and dashboards
+- Excel upload, posting and charts
+- messages and in-app notifications
+- QR and barcode scanning, inspections with photos (also
+  with Wi-Fi off) and hazards from report to verification
+
+Partly working or only partly tested:
+- purchasing and stock: automated tests only
+- returns and credit notes: not tested on my phone
+- video calls: phone to emulator worked; two real phones,
+  voice calls and calls over mobile data not tested
+- phone push notifications: need a Firebase project
+- signed release build: I have not made my upload key yet
+
+Tried, but not finished and NOT in the final app:
+- live location tracking and real-time movement on a map
+- indoor navigation on building blueprints
+- 3D map views (I tried these myself, outside my Claude
+  conversations, so there is no prompt record)
+
+Despite all the time I spent, I could not build every feature
+the way I first planned. I chose to leave these out instead
+of showing something that does not work.
+
+What I learned
+
+- AI does not make an app in one go. It needs continuous
+  instructions, testing, troubleshooting and changes.
+- Test on a real phone, not only on the emulator.
+- Paste the exact error and say what I see on the screen.
+- Check the saved data too. A "success" message can be wrong.
+- Because Claude wrote most of the code, I asked it many
+  questions to understand my own app (39 of my prompt
+  records). I am still learning it for my viva.
+
+Where my prompts and documents are
 
 Every prompt I sent to Claude for this project, with its full
 text, is in the /Doc folder (101 records: 91 prompts and 10
@@ -193,8 +212,9 @@ conversation files on my MacBook (~/.claude/projects/). I did
 not rewrite any prompt. One demo password was redacted.
 Missing records (9-13 Nov, 16-29 Nov and my ChatGPT chats) are
 listed in Doc/AI_Prompts_Chronological.md. A full list of the
-documents is in Doc/README.md, and a more detailed account is
-in Doc/AI_Usage_Detailed.md.
+documents is in Doc/README.md, a more detailed account is in
+Doc/AI_Usage_Detailed.md, and all limitations are in
+Doc/Known_Limitations.md.
 
 ------------------------------------------------------------
 4. AI-ASSISTED SECTIONS

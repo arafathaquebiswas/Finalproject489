@@ -218,3 +218,46 @@ Despite my efforts, some of the features I originally planned could not be compl
 The final application itself does not contain any AI or language-model functionality.
 
 I take responsibility for my submitted project, its current functionality and its limitations. Further testing and improvements are necessary before using the application in a real business environment.
+
+## 9. Real examples from my prompts
+
+These are copied exactly from my Claude Code records, with my spelling mistakes. The full text of all 101
+records is in [Doc/AI_Prompts_Complete.md](Doc/AI_Prompts_Complete.md).
+
+**QR scanning (almost a full week):**
+
+- P014 (30 Nov): "run my full project i see some of not working  in my ph. like qr not working …". Claude
+  added the user roles I asked for, but the scanner still did not work for me.
+- P018 (30 Nov): "what happend why my qr code scenear not work mobile ?or laptop". Claude explained that the
+  emulator's camera is fake, so a QR code I hold up never reaches the app.
+- P109 (11 Dec): a detailed prompt asking Claude to test everything on my real phone. This found that barcodes
+  were not read at all, a website QR code got the wrong message, and the app crashed when the camera permission
+  was refused. These were fixed, and QR codes and barcodes now work on my phone.
+
+**Live location (did not work in the end):**
+
+- P043 (1 Dec): "i can't find live movemenet neat the fir exit"
+- P045 (1 Dec): "but not show near the exit point not show the derection like google show near dectination if
+  miss any road then automatic show what is the next way". Claude added directions and rerouting, and it worked
+  on the emulator.
+- P072 (5 Dec): "… i see the live location arrow fix point move 360 degree but not go forword and back word".
+  On my real phone the dot still did not move properly indoors, so I left this feature out.
+
+**My own mistakes:** in P085 I reported "wrong password", but I had typed the label `demo.admin.password=` as
+part of the password. In P102 I got "permission denied" because I ran a script in my old project folder.
+
+## 10. What works, what partly works and what I could not finish
+
+| Status | Features |
+|---|---|
+| Works and tested on my phone (11 Dec 2026) | Sign-in and access for all 5 roles; buyers and meetings; orders, production and dispatch; invoices, payments, cashbook and dashboards; Excel upload, posting and charts; messages and in-app notifications; QR and barcode scanning; inspections with photos (also offline); hazards from report to verification |
+| Partly working or only partly tested | Purchasing and stock (automated tests only); returns and credit notes (not tested on my phone); video calls (phone to emulator worked, two real phones not tested); phone push notifications (need a Firebase project); signed release build (upload key not created yet) |
+| Tried, not finished, not in the final app | Live location tracking, real-time movement on a map, indoor navigation, 3D map views |
+
+Details: [Doc/Known_Limitations.md](Doc/Known_Limitations.md) and [Doc/DEVICE-TEST-REPORT.md](Doc/DEVICE-TEST-REPORT.md).
+
+## 11. Where to find everything
+
+- My AI declaration in my instructor's format: [Doc/AI_Declaration.txt](Doc/AI_Declaration.txt) (same as
+  [docs/AI_Declaration.txt](docs/AI_Declaration.txt))
+- Every prompt with its source, and all the project documents: [Doc/README.md](Doc/README.md)
