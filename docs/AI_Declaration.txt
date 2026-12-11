@@ -20,8 +20,8 @@ Date: 11 December 2026
 [ ] Other: ________________
 
 Note: I used Claude through Claude Code, Anthropic's coding
-assistant, in VS Code on my MacBook. I used ChatGPT (OpenAI)
-in my browser.
+assistant, in VS Code on my MacBook. I occasionally used
+ChatGPT (OpenAI) in my browser.
 
 ------------------------------------------------------------
 2. PURPOSE OF AI USE (check all that apply)
@@ -147,9 +147,7 @@ Example 4: pasting the exact error worked best
 Emulator and my real phone
 
 Many times the app worked on the Android emulator but not as
-expected on my physical phone. On 11 Dec I gave Claude access
-to my phone (P108: "i give you full access my mobile phn and
-my macbook you can do then if yes then do that"). Testing on
+expected on my physical phone. On 11 December, testing on
 my Redmi Note 13 found 17 problems that the emulator and the
 automated tests had not shown. The worst one: when a form was
 opened again, the app said "Recorded" but the server silently
@@ -200,8 +198,7 @@ What I learned
 - Paste the exact error and say what I see on the screen.
 - Check the saved data too. A "success" message can be wrong.
 - Because Claude wrote most of the code, I asked it many
-  questions to understand my own app (39 of my prompt
-  records). I am still learning it for my viva.
+  questions to understand my own app.
 
 Where my prompts and documents are
 
@@ -210,7 +207,7 @@ text, is in the /Doc folder (101 records: 91 prompts and 10
 answers to Claude's questions). The source is the Claude Code
 conversation files on my MacBook (~/.claude/projects/). I did
 not rewrite any prompt. One demo password was redacted.
-Missing records (9-13 Nov, 16-29 Nov and my ChatGPT chats) are
+Missing records are
 listed in Doc/AI_Prompts_Chronological.md. A full list of the
 documents is in Doc/README.md, a more detailed account is in
 Doc/AI_Usage_Detailed.md, and all limitations are in

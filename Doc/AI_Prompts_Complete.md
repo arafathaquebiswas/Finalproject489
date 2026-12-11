@@ -3736,5 +3736,5 @@ Conversation `d224a324`
 Ai declaration with all prompts and documents should be present with source in /Doc folder.
 ~~~~
 
-Attached to this prompt: my instructor's blank declaration template, kept unchanged as
-[AI_DECLARATION_SIMPLE.txt](AI_DECLARATION_SIMPLE.txt).
+Attached to this prompt: my instructor's blank declaration template. Its format is used, with every
+section, in [AI_Declaration.txt](AI_Declaration.txt).

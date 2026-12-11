@@ -13,7 +13,6 @@ and copies of all the project documents.
 | File | What it is |
 |---|---|
 | [AI_Declaration.txt](AI_Declaration.txt) | **My completed AI usage declaration** in my instructor's format (all 5 sections). An identical copy is at [../docs/AI_Declaration.txt](../docs/AI_Declaration.txt). I sign it after reviewing it. |
-| [AI_DECLARATION_SIMPLE.txt](AI_DECLARATION_SIMPLE.txt) | The blank declaration template my instructor gave, kept unchanged as the source of the format |
 | [AI_Usage_Detailed.md](AI_Usage_Detailed.md) | How AI helped in each of 34 parts of the project, with problems and results |
 | [AI_Assisted_Files.md](AI_Assisted_Files.md) | Every source file and folder where AI contributed, and what it did there |
 | [Development_Challenges.md](Development_Challenges.md) | The problems I faced: usage limits, my MacBook, emulator vs phone, QR, offline and more |
