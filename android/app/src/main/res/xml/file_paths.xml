@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camera captures and exported workbooks, inside each account's private folder. -->
+<paths>
+    <files-path name="accounts" path="accounts/" />
+    <cache-path name="exports" path="exports/" />
+</paths>

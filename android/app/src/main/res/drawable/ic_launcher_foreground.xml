@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A needle and thread forming an S, on the brand blue background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M68,38 C68,30 40,28 40,42 C40,54 68,52 68,66 C68,80 40,78 40,70" />
+    <path
+        android:fillColor="#F2C14E"
+        android:pathData="M72,30 L76,26 L80,30 L76,34 Z" />
+</vector>

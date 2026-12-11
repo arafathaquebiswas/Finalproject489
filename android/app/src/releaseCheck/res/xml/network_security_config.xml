@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- releaseCheck (QA) builds only: allow the plain-HTTP development server started by scripts/dev.sh
+     (the emulator reaches the computer at 10.0.2.2; phones on the same Wi-Fi use its LAN address). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

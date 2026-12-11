@@ -1,0 +1,49 @@
+# Secrets and local configuration
+.env
+*.env
+!.env.example
+backend/.dev/
+.dev/
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+google-services.json
+*service-account*.json
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/private-media/
+backend/dev.sqlite3
+backend/test-results/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/fcm.local.properties
+android/.idea/
+android/captures/
+android/.kotlin/
+*.iml
+*.apk
+*.aab
+# Handover builds (the debug APK is over GitHub's 100 MB file limit)
+dist/
+
+# IDE settings and caches (per machine)
+.idea/
+.vscode/
+
+# Logs and coverage output
+*.log
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
