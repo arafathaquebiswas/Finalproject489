@@ -1,3 +1,6 @@
+# ========================================================================
+# INVOICES & PAYMENTS: API: REQUESTS FROM THE APP START
+# ========================================================================
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
@@ -103,3 +106,7 @@ def summary(request):
         f = figures[b.id]
         rows.append({"business": {"id": b.id, "name": b.name}, **{k: (money_str(v) if not isinstance(v, int) else v) for k, v in f.items()}})
     return Response({"from": start.isoformat(), "to": end.isoformat(), "currency": request.user.company.currency, "businesses": rows})
+
+# ========================================================================
+# INVOICES & PAYMENTS: API: REQUESTS FROM THE APP END
+# ========================================================================

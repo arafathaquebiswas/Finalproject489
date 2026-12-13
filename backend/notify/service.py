@@ -1,3 +1,6 @@
+# ========================================================================
+# NOTIFICATIONS START
+# ========================================================================
 """Publishing notifications.
 
 Order of work: (1) the business event and inbox entries are written in the same
@@ -92,3 +95,7 @@ def _queue_delivery(notifications):
         if pref is None or pref.push_enabled:
             for device in devices.get(n.recipient_id, []):
                 PushDelivery.objects.get_or_create(notification=n, device=device)
+
+# ========================================================================
+# NOTIFICATIONS END
+# ========================================================================

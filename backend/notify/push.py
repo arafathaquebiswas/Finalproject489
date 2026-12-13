@@ -1,3 +1,6 @@
+# ========================================================================
+# PHONE PUSH NOTIFICATIONS START
+# ========================================================================
 """Android push through Firebase Cloud Messaging (HTTP v1 API).
 
 Push is optional. Without FCM_PROJECT_ID and FCM_SERVICE_ACCOUNT_FILE the queued
@@ -102,3 +105,7 @@ def process_push(sender=None, now=None, limit: int = 200) -> dict:
     if any(counts.values()):
         log.info("Push deliveries: %s", counts)
     return counts
+
+# ========================================================================
+# PHONE PUSH NOTIFICATIONS END
+# ========================================================================

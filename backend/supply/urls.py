@@ -1,3 +1,6 @@
+# ========================================================================
+# STOCK & PURCHASING: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -14,3 +17,7 @@ urlpatterns = [
     path("stock/", views.stock),
     path("stock/movements/", views.movements),
 ]
+
+# ========================================================================
+# STOCK & PURCHASING: API ADDRESSES END
+# ========================================================================

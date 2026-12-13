@@ -1,3 +1,6 @@
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: BUSINESS RULES START
+# ========================================================================
 """Cashbook entries, capital and loans, expenses, and corrections by reversal."""
 
 from django.db import IntegrityError, transaction
@@ -187,3 +190,7 @@ def expense_payload(x: Expense) -> dict:
         "reversal_reason": x.reversal_reason,
         "recorded_by": user_brief(x.recorded_by),
     }
+
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: BUSINESS RULES END
+# ========================================================================

@@ -1,71 +1,157 @@
 package com.safestitch.business.ui
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.safestitch.business.AppGraph
+import com.safestitch.business.Target
+import com.safestitch.business.calls.CallScreen
 import com.safestitch.business.data.ApiException
 import com.safestitch.business.data.Cap
-import com.safestitch.business.data.Fmt
+import com.safestitch.business.data.Me
 import com.safestitch.business.data.OutboxItem
 import com.safestitch.business.data.asObj
 import com.safestitch.business.data.body
-import com.safestitch.business.data.bool
 import com.safestitch.business.data.int
+import com.safestitch.business.data.person
+import com.safestitch.business.data.str
+import com.safestitch.business.notify.Notifier
+import com.safestitch.business.notify.Push
+import com.safestitch.business.realtime.EventSocket
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.launch
+import java.io.Serializable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.text.font.FontStyle
+import com.safestitch.business.data.Fmt
+import com.safestitch.business.data.bool
 import com.safestitch.business.data.obj
 import com.safestitch.business.data.objOrNull
 import com.safestitch.business.data.objs
 import com.safestitch.business.data.parseJson
-import com.safestitch.business.data.person
-import com.safestitch.business.data.str
 import com.safestitch.business.data.strOrNull
 import com.safestitch.business.sync.QueuedFile
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import java.io.File
+
+// ========================================================================
+// MESSAGES & VIDEO CALL START
+// Chat list, team chat, conversation, starting and answering calls.
+// ========================================================================
+
+// ---------- Incoming call (Answer / Decline) start ----------
+@Composable
+internal fun IncomingCall(call: kotlinx.serialization.json.JsonObject) {
+    val graph = LocalGraph.current
+    val nav = LocalNav.current
+    val action = rememberAction()
+    val video = call.str("kind") == "VIDEO"
+    AlertDialog(
+        onDismissRequest = {},
+        title = { Text(if (video) "Incoming video call" else "Incoming voice call") },
+        text = { Text("${call.person("started_by")} is calling.", textAlign = TextAlign.Start) },
+        confirmButton = {
+            TextButton(enabled = !action.busy, onClick = {
+                action.run {
+                    val answer = graph.api.post("calls/${call.int("id")}/accept/").asObj()
+                    graph.incomingCall.value = null
+                    nav.go(Screen.Call(call.int("id"), answer["connection"]?.toString()))
+                }
+            }) { Text("Answer") }
+        },
+        dismissButton = {
+            TextButton(enabled = !action.busy, onClick = {
+                action.run {
+                    try {
+                        graph.api.post("calls/${call.int("id")}/decline/")
+                    } catch (_: ApiException) {
+                    }
+                    graph.incomingCall.value = null
+                }
+            }) { Text("Decline") }
+        },
+    )
+}
 
 fun threadTitle(t: JsonObject, me: com.safestitch.business.data.Me): String = when {
     t.str("kind") == "INTERNAL" -> t.str("title").ifEmpty { "Team conversation" }
@@ -73,6 +159,7 @@ fun threadTitle(t: JsonObject, me: com.safestitch.business.data.Me): String = wh
     else -> t.obj("buyer").str("name") + (t.objOrNull("order")?.let { " · order ${it.str("number")}" } ?: "")
 }
 
+// ---------- Messages list screen start ----------
 @Composable
 fun ThreadsScreen() {
     val graph = LocalGraph.current
@@ -125,6 +212,7 @@ fun ThreadsScreen() {
     }
 }
 
+// ---------- Team chat screen start ----------
 @Composable
 fun NewThreadScreen() {
     val graph = LocalGraph.current
@@ -152,6 +240,7 @@ fun NewThreadScreen() {
     }
 }
 
+// ---------- Conversation screen (chat, voice and video call buttons) start ----------
 @Composable
 fun ChatScreen(threadId: Long) {
     val graph = LocalGraph.current
@@ -378,3 +467,7 @@ private fun MembersPanel(t: JsonObject, changed: () -> Unit) {
 
 @Composable
 fun FileName(path: String) = Text(File(path).name)
+
+// ========================================================================
+// MESSAGES & VIDEO CALL END
+// ========================================================================

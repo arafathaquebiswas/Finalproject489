@@ -1,3 +1,6 @@
+# ========================================================================
+# CATALOGUE & ORDERS: BUSINESS RULES START
+# ========================================================================
 """Customer orders, revisions and seller decisions.
 
 Every change locks the order row (SELECT ... FOR UPDATE), checks that the request is
@@ -525,3 +528,7 @@ def order_payload(order: Order, user, detail: bool = False) -> dict:
             for n in BuyerNote.objects.filter(order=order).select_related("author")[:50]
         ]
     return data
+
+# ========================================================================
+# CATALOGUE & ORDERS: BUSINESS RULES END
+# ========================================================================

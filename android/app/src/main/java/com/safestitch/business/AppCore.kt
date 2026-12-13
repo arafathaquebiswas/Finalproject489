@@ -40,6 +40,11 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
+// ========================================================================
+// APP START START
+// Starts the app, keeps the signed-in person, opens the first screen.
+// ========================================================================
+
 class SafeStitchApp : Application(), Configuration.Provider {
     lateinit var graph: AppGraph
         private set
@@ -241,3 +246,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_NOTIFICATION_ID = "notification_id"
     }
 }
+
+// ========================================================================
+// APP START END
+// ========================================================================

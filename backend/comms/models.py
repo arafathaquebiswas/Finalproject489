@@ -1,3 +1,6 @@
+# ========================================================================
+# MESSAGES & VIDEO CALL: DATABASE TABLES START
+# ========================================================================
 """Conversations and calls.
 
 A buyer thread links a buyer's customer accounts with the business's sales staff; an
@@ -139,3 +142,7 @@ class CallParticipant(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["call", "user"], name="call_participant_unique")]
+
+# ========================================================================
+# MESSAGES & VIDEO CALL: DATABASE TABLES END
+# ========================================================================

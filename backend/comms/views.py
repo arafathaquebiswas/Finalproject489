@@ -1,3 +1,6 @@
+# ========================================================================
+# MESSAGES & VIDEO CALL: API: REQUESTS FROM THE APP START
+# ========================================================================
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
@@ -161,3 +164,7 @@ def call_action(request, call_id, action):
     if action == "token":
         return Response(calls.join_token(user, call, participant))
     fail("Unknown call action.", "action")
+
+# ========================================================================
+# MESSAGES & VIDEO CALL: API: REQUESTS FROM THE APP END
+# ========================================================================

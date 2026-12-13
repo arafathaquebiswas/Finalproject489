@@ -16,6 +16,11 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import java.io.File
 
+// ========================================================================
+// OFFLINE DATABASE START
+// The small database on the phone for work saved without internet.
+// ========================================================================
+
 /**
  * A request waiting to reach the server: a chat message, an inspection, a hazard report.
  * [clientKey] is also sent to the server, which uses it to ignore a repeated delivery.
@@ -157,3 +162,7 @@ class Account(val userId: Int, val db: LocalDb, val dir: File) {
         }
     }
 }
+
+// ========================================================================
+// OFFLINE DATABASE END
+// ========================================================================

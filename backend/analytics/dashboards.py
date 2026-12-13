@@ -1,3 +1,6 @@
+# ========================================================================
+# DASHBOARD START
+# ========================================================================
 """Dashboard figures, graphs and the records behind each figure.
 
 Everything here is computed from the same functions as the finance and sales reports
@@ -415,3 +418,7 @@ def _balance_as_of(invoice, as_of) -> Decimal:
     credited = invoice.credit_notes.filter(issued_on__lte=as_of).aggregate(t=Sum("amount"))["t"] or ZERO
     paid = PaymentAllocation.objects.filter(invoice=invoice, payment__received_on__lte=as_of).aggregate(t=Sum("amount"))["t"] or ZERO
     return money(invoice.total - credited - paid)
+
+# ========================================================================
+# DASHBOARD END
+# ========================================================================

@@ -1,3 +1,6 @@
+# ========================================================================
+# DASHBOARD & EXCEL: DATABASE TABLES START
+# ========================================================================
 """Uploaded workbooks for analysis, and the history of rows posted to the accounts.
 
 A dataset is analysis data only: charts drawn from it never change the official
@@ -77,3 +80,7 @@ class ImportBatch(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["business", "target", "content_hash"], name="import_content_unique"),
         ]
+
+# ========================================================================
+# DASHBOARD & EXCEL: DATABASE TABLES END
+# ========================================================================

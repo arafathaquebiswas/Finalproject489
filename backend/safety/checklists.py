@@ -1,3 +1,6 @@
+# ========================================================================
+# SAFETY CHECKLISTS START
+# ========================================================================
 """Version 1 of the two critical-equipment checklists.
 
 A checklist version is never edited once used: a change becomes a new version, and
@@ -28,3 +31,7 @@ SEED = [
     ("FIRE", 1, "Fire safety equipment check", FIRE_V1),
     ("ELECTRICAL", 1, "Electrical panel and wiring check", ELECTRICAL_V1),
 ]
+
+# ========================================================================
+# SAFETY CHECKLISTS END
+# ========================================================================

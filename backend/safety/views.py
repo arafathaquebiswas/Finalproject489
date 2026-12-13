@@ -1,3 +1,6 @@
+# ========================================================================
+# SAFETY: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db.models import Q
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied
@@ -165,3 +168,7 @@ def attention(request):
     ids = scoped_business_ids(request, Cap.SAFETY_VIEW)
     company_today_value = company_today(user.company)
     return Response(services.attention(ids, company_today_value))
+
+# ========================================================================
+# SAFETY: API: REQUESTS FROM THE APP END
+# ========================================================================

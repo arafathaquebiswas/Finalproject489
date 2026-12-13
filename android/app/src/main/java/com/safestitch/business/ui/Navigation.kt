@@ -88,6 +88,11 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import java.io.Serializable
 
+// ========================================================================
+// NAVIGATION START
+// The list of all screens and moving from one screen to another.
+// ========================================================================
+
 /** Every screen of the app. Arguments are ids, so a screen always loads fresh data. */
 sealed interface Screen : Serializable {
     data object Home : Screen
@@ -178,6 +183,7 @@ private val StackSaver = Saver<SnapshotStateList<Screen>, ArrayList<Screen>>(
     restore = { mutableStateListOf<Screen>().apply { addAll(it) } },
 )
 
+// ---------- App root (sign in or home) start ----------
 @Composable
 fun AppRoot(graph: AppGraph) {
     val me by graph.me.collectAsState()
@@ -234,6 +240,7 @@ private fun SignedIn(graph: AppGraph, me: Me) {
     }
 }
 
+// ---------- Open a screen from a notification start ----------
 fun screenFor(t: Target): Screen? {
     val id = t.id.toIntOrNull() ?: return Screen.Inbox
     return when (t.type) {
@@ -249,6 +256,7 @@ fun screenFor(t: Target): Screen? {
     }
 }
 
+// ---------- Screen list (which file opens which screen) start ----------
 @Composable
 private fun Route(screen: Screen) {
     when (screen) {
@@ -311,200 +319,6 @@ private fun Route(screen: Screen) {
     }
 }
 
-// ---------------------------------------------------------------- home
-
-private data class Tile(val title: String, val icon: ImageVector, val screen: Screen, val badge: Int = 0, val note: String? = null)
-
-private fun tilesFor(me: Me, unreadInbox: Int, unreadChats: Int, unsent: Int): List<Tile> {
-    val t = mutableListOf<Tile>()
-    if (me.canAny(Cap.DASHBOARD_FINANCE, Cap.DASHBOARD_SALES)) {
-        t += Tile(if (me.isMainBoss) "Company dashboard" else "Dashboard", Icons.Filled.Star, Screen.Dashboard)
-    }
-    if (me.isCustomer) {
-        t += Tile("Catalogue", Icons.Filled.ShoppingCart, Screen.Catalog, note = "Browse and order")
-        t += Tile("My orders", Icons.AutoMirrored.Filled.List, Screen.Orders())
-        t += Tile("Invoices & statement", Icons.Filled.Info, Screen.Invoices)
-        t += Tile("Meetings", Icons.Filled.DateRange, Screen.Meetings)
-    } else {
-        if (me.can(Cap.ORDERS_VIEW)) t += Tile("Orders", Icons.AutoMirrored.Filled.List, Screen.Orders())
-        if (me.can(Cap.ORDERS_DECIDE)) t += Tile("Orders to decide", Icons.Filled.Warning, Screen.Orders(awaiting = true))
-        if (me.can(Cap.CRM)) {
-            t += Tile("Buyers", Icons.Filled.Face, Screen.Buyers)
-            t += Tile("Meetings", Icons.Filled.DateRange, Screen.Meetings)
-        }
-        if (me.can(Cap.CATALOG_MANAGE) || me.can(Cap.ORDERS_VIEW)) t += Tile("Catalogue", Icons.Filled.ShoppingCart, Screen.Catalog)
-        if (me.can(Cap.PRODUCTION_VIEW)) t += Tile("Production", Icons.Filled.Build, Screen.Jobs)
-        if (me.canAny(Cap.STOCK, Cap.PURCHASING)) t += Tile("Stock & purchasing", Icons.Filled.Home, Screen.Supply)
-        if (me.can(Cap.SALES_VIEW)) t += Tile("Invoices & payments", Icons.Filled.Info, Screen.Invoices)
-        if (me.can(Cap.FINANCE_VIEW)) t += Tile("Cashbook & expenses", Icons.Filled.Lock, Screen.Finance)
-        if (me.can(Cap.SHEETS)) t += Tile("Excel sheets", Icons.AutoMirrored.Filled.List, Screen.Sheets)
-    }
-    t += Tile("Messages", Icons.Filled.Email, Screen.Threads, badge = unreadChats)
-    t += Tile("Inbox", Icons.Filled.Notifications, Screen.Inbox, badge = unreadInbox)
-    if (!me.isCustomer && me.canAny(Cap.SAFETY_VIEW, Cap.SAFETY_INSPECT, Cap.SAFETY_REPORT)) t += Tile("Safety", Icons.Filled.Warning, Screen.Safety)
-    if (me.can(Cap.STAFF_MANAGE)) t += Tile("Staff & roles", Icons.Filled.Person, Screen.Staff)
-    if (me.isMainBoss) t += Tile("Businesses", Icons.Filled.Settings, Screen.Businesses)
-    if (me.can(Cap.AUDIT_VIEW)) t += Tile("Audit log", Icons.Filled.Lock, Screen.Audit)
-    if (unsent > 0) t += Tile("Not sent yet", Icons.Filled.Refresh, Screen.Outbox, badge = unsent)
-    return t
-}
-
-@Composable
-fun HomeScreen() {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val me = currentMe()
-    val inbox by graph.unreadInbox.collectAsState()
-    val chats by graph.unreadChats.collectAsState()
-    val unsent by (graph.account?.db?.outbox()?.count() ?: emptyFlow()).collectAsState(0)
-    val connection by graph.socket.connected.collectAsState()
-    LaunchedEffect(Unit) { graph.refreshCounts() }
-    Page(
-        title = me.companyName.ifEmpty { "SafeStitch" },
-        subtitle = "${me.name} · ${me.roleLabel}",
-        actions = { IconButton(onClick = { nav.go(Screen.Account) }) { Icon(Icons.Filled.AccountCircle, "Account") } },
-    ) { padding ->
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(150.dp),
-            contentPadding = PaddingValues(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(padding),
-        ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (me.isCustomer) Note("Buying as ${me.buyerName}. You can order from every business of ${me.companyName}.")
-                    else Note(me.businesses.joinToString(" · ") { b -> b.code + " " + b.roles.joinToString("/") { Me.roleName(it) } })
-                    if (connection != EventSocket.Connection.ONLINE) {
-                        Note(
-                            if (connection == EventSocket.Connection.CONNECTING) "Connecting for live updates…"
-                            else "Offline: changes you make are kept and sent when the connection returns.",
-                            tone = StatusColors.warn,
-                        )
-                    }
-                }
-            }
-            items(tilesFor(me, inbox, chats, unsent)) { tile ->
-                Card(
-                    Modifier.fillMaxWidth().aspectRatio(1.5f).clickable { nav.go(tile.screen) },
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                ) {
-                    Box(Modifier.fillMaxWidth().padding(12.dp)) {
-                        Column {
-                            Icon(tile.icon, null, tint = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.padding(top = 6.dp))
-                            Text(tile.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                            tile.note?.let { Note(it) }
-                        }
-                        Box(Modifier.align(Alignment.TopEnd)) { CountBadge(tile.badge) }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- account
-
-@Composable
-fun AccountScreen() {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val me = currentMe()
-    val scope = rememberCoroutineScope()
-    var confirm by remember { mutableStateOf<Boolean?>(null) }
-    val unsent by (graph.account?.db?.outbox()?.count() ?: emptyFlow()).collectAsState(0)
-    Page("Account") { padding ->
-        Body(padding) {
-            SectionCard(me.name) {
-                KV("Username", me.username)
-                KV("Role", me.roleLabel)
-                KV("Company", me.companyName)
-                KV("Currency and time zone", "${me.currency} · ${me.timezone}")
-                KV("Server", graph.session.serverUrl)
-            }
-            if (!me.isCustomer) SectionCard("Businesses") {
-                me.businesses.forEach { b -> KV(b.label, b.roles.joinToString(", ") { Me.roleName(it) }) }
-            }
-            OutlinedButton(onClick = { nav.go(Screen.ChangePassword) }, Modifier.fillMaxWidth()) { Text("Change password") }
-            OutlinedButton(onClick = { nav.go(Screen.NotificationPrefs) }, Modifier.fillMaxWidth()) { Text("Notification settings") }
-            OutlinedButton(onClick = { nav.go(Screen.Outbox) }, Modifier.fillMaxWidth()) { Text(if (unsent > 0) "Not sent yet ($unsent)" else "Nothing waiting to be sent") }
-            Heading("Sign out")
-            Note("Your drafts and unsent items stay on this phone for your account only. Choose the second option on a shared phone you will not use again.")
-            OutlinedButton(onClick = { confirm = false }, Modifier.fillMaxWidth()) { Text("Sign out") }
-            OutlinedButton(onClick = { confirm = true }, Modifier.fillMaxWidth()) { Text("Sign out and remove my data from this phone") }
-        }
-    }
-    confirm?.let { wipe ->
-        ConfirmDialog(
-            title = if (wipe) "Remove your data from this phone?" else "Sign out?",
-            text = if (wipe && unsent > 0) "$unsent items have not reached the server yet and will be lost." else if (wipe) "Drafts and photos kept for your account on this phone will be deleted." else "You can sign in again at any time.",
-            confirm = if (wipe) "Remove and sign out" else "Sign out",
-            danger = wipe,
-            onConfirm = { scope.launch { graph.signOut(wipe) } },
-            onDismiss = { confirm = null },
-        )
-    }
-}
-
-/** Requests still waiting for the server: their state, why one was refused, retry or discard. */
-@Composable
-fun OutboxScreen() {
-    val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val items by (graph.account?.db?.outbox()?.observeAll() ?: emptyFlow()).collectAsState(emptyList())
-    Page("Not sent yet", actions = { IconButton(onClick = { graph.outbox.schedule() }) { Icon(Icons.Filled.Refresh, "Send now") } }) { padding ->
-        ListBody(padding) {
-            if (items.isEmpty()) item { EmptyState("Everything has reached the server.") }
-            items(items, key = { it.id }) { item ->
-                SectionCard(item.label) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        StatusChip(item.state, if (item.state == OutboxItem.FAILED) "Refused" else "Waiting")
-                        Spacer(Modifier.width(8.dp))
-                        Note("Tries: ${item.attempts}")
-                    }
-                    item.lastError?.let { Note(it, tone = if (item.state == OutboxItem.FAILED) StatusColors.bad else StatusColors.warn) }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { scope.launch { graph.outbox.retry(item.id) } }) { Text("Try again") }
-                        TextButton(onClick = { scope.launch { graph.outbox.discard(item.id) } }) { Text("Discard") }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- calls
-
-@Composable
-private fun IncomingCall(call: kotlinx.serialization.json.JsonObject) {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val action = rememberAction()
-    val video = call.str("kind") == "VIDEO"
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(if (video) "Incoming video call" else "Incoming voice call") },
-        text = { Text("${call.person("started_by")} is calling.", textAlign = TextAlign.Start) },
-        confirmButton = {
-            TextButton(enabled = !action.busy, onClick = {
-                action.run {
-                    val answer = graph.api.post("calls/${call.int("id")}/accept/").asObj()
-                    graph.incomingCall.value = null
-                    nav.go(Screen.Call(call.int("id"), answer["connection"]?.toString()))
-                }
-            }) { Text("Answer") }
-        },
-        dismissButton = {
-            TextButton(enabled = !action.busy, onClick = {
-                action.run {
-                    try {
-                        graph.api.post("calls/${call.int("id")}/decline/")
-                    } catch (_: ApiException) {
-                    }
-                    graph.incomingCall.value = null
-                }
-            }) { Text("Decline") }
-        },
-    )
-}
+// ========================================================================
+// NAVIGATION END
+// ========================================================================

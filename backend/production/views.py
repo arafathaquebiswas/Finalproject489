@@ -1,3 +1,6 @@
+# ========================================================================
+# PRODUCTION & DISPATCH: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db.models import Q
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied
@@ -95,3 +98,7 @@ def order_returns(request, order_id):
          "delivery": services.delivery_summary(order, detailed=True)},
         status=201 if created else 200,
     )
+
+# ========================================================================
+# PRODUCTION & DISPATCH: API: REQUESTS FROM THE APP END
+# ========================================================================

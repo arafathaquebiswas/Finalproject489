@@ -1,3 +1,6 @@
+# ========================================================================
+# NOTIFICATIONS: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework.decorators import api_view
@@ -87,3 +90,7 @@ def devices(request):
         return Response(status=204)
     device, _ = Device.objects.update_or_create(token=token, defaults={"user": request.user, "last_seen_at": timezone.now()})
     return Response({"id": device.id}, status=201)
+
+# ========================================================================
+# NOTIFICATIONS: API: REQUESTS FROM THE APP END
+# ========================================================================

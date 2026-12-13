@@ -1,3 +1,6 @@
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: API: REQUESTS FROM THE APP START
+# ========================================================================
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
@@ -83,3 +86,7 @@ def order_profitability(request, order_id):
     order = get_or_404(order_qs(request.user).select_related("business__company"), pk=order_id)
     require(request.user, order.business_id, Cap.FINANCE_VIEW)
     return Response(reports.order_profitability(order))
+
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: API: REQUESTS FROM THE APP END
+# ========================================================================

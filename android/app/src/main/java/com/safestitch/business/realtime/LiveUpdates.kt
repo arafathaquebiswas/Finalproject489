@@ -18,6 +18,11 @@ import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 
+// ========================================================================
+// LIVE UPDATES START
+// Live connection for new messages, calls and notifications.
+// ========================================================================
+
 /** One server push: {"kind": "message.new", "payload": {...}}. */
 data class LiveEvent(val kind: String, val payload: JsonObject)
 
@@ -120,3 +125,7 @@ class EventSocket(private val graph: AppGraph) {
 
     enum class Connection { OFFLINE, CONNECTING, ONLINE }
 }
+
+// ========================================================================
+// LIVE UPDATES END
+// ========================================================================

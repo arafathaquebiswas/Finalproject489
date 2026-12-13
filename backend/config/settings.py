@@ -1,3 +1,6 @@
+# ========================================================================
+# SERVER SETTINGS: SETTINGS START
+# ========================================================================
 """Django settings for the SafeStitch business backend.
 
 All configuration comes from environment variables (see ../.env.example). Nothing secret
@@ -185,3 +188,7 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
 }
+
+# ========================================================================
+# SERVER SETTINGS: SETTINGS END
+# ========================================================================

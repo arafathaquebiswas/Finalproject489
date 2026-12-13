@@ -18,7 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The scanner's decoding, with real ZXing images laid out as a phone camera delivers them. */
-class ScannerTest {
+class QrCodeTest {
     private fun reader() = MultiFormatReader().apply { setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to SCAN_FORMATS)) }
 
     /** Grey-scale bytes (0 = black, 255 = white) of a code, with [padding] spare bytes at the end of each row. */

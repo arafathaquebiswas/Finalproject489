@@ -1,3 +1,6 @@
+# ========================================================================
+# PHOTO & FILE STORE START
+# ========================================================================
 """Private file storage: uploads are checked, hashed, stored per business and only
 readable through the permission check in `can_read`."""
 
@@ -133,3 +136,7 @@ def file_brief(f: StoredFile | None):
     if f is None:
         return None
     return {"id": str(f.id), "name": f.original_name, "content_type": f.content_type, "size": f.size}
+
+# ========================================================================
+# PHOTO & FILE STORE END
+# ========================================================================

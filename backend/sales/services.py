@@ -1,3 +1,6 @@
+# ========================================================================
+# INVOICES & PAYMENTS: BUSINESS RULES START
+# ========================================================================
 """Invoices, payments, advances, credit notes and buyer statements.
 
 Quantities are kept separately and reconcile: ordered >= delivered (dispatched - returned)
@@ -481,3 +484,7 @@ def order_sales_summary(order) -> dict:
         ],
         "invoices": [invoice_payload(i) for i in invoices],
     }
+
+# ========================================================================
+# INVOICES & PAYMENTS: BUSINESS RULES END
+# ========================================================================

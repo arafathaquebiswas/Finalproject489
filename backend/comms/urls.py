@@ -1,3 +1,6 @@
+# ========================================================================
+# MESSAGES & VIDEO CALL: API ADDRESSES START
+# ========================================================================
 from django.urls import path, re_path
 
 from . import views
@@ -14,3 +17,7 @@ urlpatterns = [
     path("calls/<int:call_id>/", views.call_detail),
     re_path(r"^calls/(?P<call_id>\d+)/(?P<action>accept|decline|leave|token)/$", views.call_action),
 ]
+
+# ========================================================================
+# MESSAGES & VIDEO CALL: API ADDRESSES END
+# ========================================================================

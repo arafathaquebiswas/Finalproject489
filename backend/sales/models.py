@@ -1,3 +1,6 @@
+# ========================================================================
+# INVOICES & PAYMENTS: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.db.models import Q
 
@@ -96,3 +99,7 @@ class CreditNoteLine(models.Model):
     quantity = models.PositiveIntegerField()
     unit_price = MoneyField()
     amount = MoneyField()
+
+# ========================================================================
+# INVOICES & PAYMENTS: DATABASE TABLES END
+# ========================================================================

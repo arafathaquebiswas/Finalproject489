@@ -44,38 +44,12 @@ import com.safestitch.business.notify.Notifier
 import com.safestitch.business.notify.Push
 import kotlinx.serialization.json.JsonObject
 
-// ---------------------------------------------------------------- businesses (Main Boss)
+// ========================================================================
+// STAFF & ROLES START
+// Adding staff, giving roles, extra switches, password reset.
+// ========================================================================
 
-@Composable
-fun BusinessesScreen() {
-    val graph = LocalGraph.current
-    val action = rememberAction()
-    val list = rememberLoad { graph.api.get("businesses/").asObjs() }
-    var name by rememberSaveable { mutableStateOf("") }
-    var code by rememberSaveable { mutableStateOf("") }
-    Page("Businesses") { padding ->
-        Body(padding) {
-            LoadBox(list) { rows ->
-                rows.forEach { b -> ListRow(b.str("name"), "Code ${b.str("code")}") }
-            }
-            SectionCard("Add a business") {
-                Field(name, { name = it }, "Business name", error = action.field("name"))
-                Field(code, { code = it.uppercase().filter(Char::isLetterOrDigit).take(12) }, "Short code", error = action.field("code"), supporting = "Used in reports and the boss workbook, for example ALP")
-                ActionButton("Add business", action, enabled = name.isNotBlank() && code.isNotBlank()) {
-                    action.run("Business added") {
-                        graph.api.post("businesses/", body("name" to name, "code" to code))
-                        name = ""; code = ""
-                        graph.refreshMe()
-                        list.reload()
-                    }
-                }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- staff and roles
-
+// ---------- Staff & roles screen start ----------
 @Composable
 fun StaffScreen() {
     val graph = LocalGraph.current
@@ -128,6 +102,7 @@ fun StaffScreen() {
     secret?.let { (user, pass) -> SecretDialog("Temporary password", user, pass) { secret = null } }
 }
 
+// ---------- Add staff dialog start ----------
 @Composable
 private fun AddStaffDialog(initialBusiness: Int?, existing: List<JsonObject>, onDone: (JsonObject?) -> Unit) {
     val graph = LocalGraph.current
@@ -184,6 +159,7 @@ private fun AddStaffDialog(initialBusiness: Int?, existing: List<JsonObject>, on
     )
 }
 
+// ---------- Staff person actions (switches, remove role, reset password) start ----------
 @Composable
 private fun StaffActions(m: JsonObject, onClose: (changed: Boolean, temp: String?) -> Unit) {
     val graph = LocalGraph.current
@@ -229,116 +205,6 @@ private fun StaffActions(m: JsonObject, onClose: (changed: Boolean, temp: String
     }
 }
 
-// ---------------------------------------------------------------- audit
-
-@Composable
-fun AuditScreen() {
-    val graph = LocalGraph.current
-    var business by rememberSaveable { mutableStateOf<Int?>(null) }
-    var filter by rememberSaveable { mutableStateOf("") }
-    val list = rememberLoad(business, filter) { graph.api.get("audit/", mapOf("business" to business, "action" to filter)).asObjs() }
-    val filters = listOf(
-        "" to "All", "order." to "Order decisions", "staff." to "Roles", "finance." to "Cash & corrections",
-        "sales." to "Sales", "purchase." to "Purchasing", "import." to "Imports", "export." to "Exports", "hazard." to "Hazards",
-    )
-    Page("Audit log") { padding ->
-        ListBody(padding) {
-            item { BusinessPicker(Cap.AUDIT_VIEW, business, { business = it }) }
-            item { Choice(filters, filter) { filter = it } }
-            item { LoadBox(list) { if (it.isEmpty()) EmptyState("No recorded events.") } }
-            items(list.data ?: emptyList(), key = { it.int("id") }) { e ->
-                ListRow(
-                    Fmt.label(e.str("action").replace('.', ' ')),
-                    "${Fmt.dateTime(e.str("created_at"))} · ${e.person("actor").ifEmpty { "System" }}\n" +
-                        e.obj("data").entries.joinToString(", ") { (k, v) -> "$k: ${v.toString().trim('"')}" },
-                )
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- inbox
-
-@Composable
-fun InboxScreen() {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val action = rememberAction()
-    var unreadOnly by rememberSaveable { mutableStateOf(false) }
-    val older = remember { mutableStateListOf<JsonObject>() }
-    val page = rememberLoad(unreadOnly) {
-        older.clear()
-        graph.api.get("notifications/", mapOf("unread" to if (unreadOnly) 1 else null)).asObj()
-    }
-    ReloadOn(page, "notification")
-    val rows = (page.data?.objs("results") ?: emptyList()) + older
-    Page(
-        "Inbox",
-        actions = {
-            IconButton(onClick = { action.run { graph.api.post("notifications/read/", body("all" to true)); page.reload(); graph.refreshCounts() } }) { Icon(Icons.Filled.Done, "Mark all read") }
-            IconButton(onClick = { nav.go(Screen.NotificationPrefs) }) { Icon(Icons.Filled.Settings, "Notification settings") }
-        },
-    ) { padding ->
-        ListBody(padding) {
-            item {
-                if (!Notifier.allowed(context)) Note("Phone notifications are off for SafeStitch. Everything still arrives here in the inbox.", tone = StatusColors.warn)
-                Choice(listOf(false to "All", true to "Unread"), unreadOnly) { unreadOnly = it }
-                LoadBox(page) { if (rows.isEmpty()) EmptyState("Nothing here yet.") }
-            }
-            items(rows, key = { it.int("id") }) { n ->
-                val unread = n.strOrNull("read_at") == null
-                ListRow(
-                    (if (unread) "● " else "") + n.str("title"),
-                    "${Fmt.dateTime(n.str("created_at"))} · ${Notifier.categories.firstOrNull { it.first == n.str("category") }?.second ?: n.str("category")}\n${n.str("body")}",
-                    onClick = {
-                        action.run {
-                            if (unread) graph.api.post("notifications/read/", body("ids" to listOf(n.int("id"))))
-                            graph.refreshCounts()
-                            screenFor(Target(n.str("target_type"), n.str("target_id"), null))?.let { if (it != Screen.Inbox) nav.go(it) else page.reload() }
-                        }
-                    },
-                )
-            }
-            if (rows.size >= 100) item {
-                OutlinedButton(onClick = {
-                    action.run {
-                        val more = graph.api.get("notifications/", mapOf("before_id" to rows.last().int("id"), "unread" to if (unreadOnly) 1 else null)).asObj().objs("results")
-                        older.addAll(more)
-                    }
-                }, Modifier.fillMaxWidth()) { Text("Older") }
-            }
-        }
-    }
-}
-
-@Composable
-fun NotificationPrefsScreen() {
-    val graph = LocalGraph.current
-    val action = rememberAction()
-    val prefs = rememberLoad { graph.api.get("notifications/preferences/").asObjs() }
-    Page("Notification settings") { padding ->
-        Body(padding) {
-            Note(
-                if (Push.configured()) "Phone notifications are sent when the app is closed. The inbox always keeps a copy unless you hide a category from it."
-                else "Phone push is not set up on this server build; the inbox and live updates while the app is open still work.",
-            )
-            LoadBox(prefs) { rows ->
-                rows.forEach { p ->
-                    SectionCard(p.str("label")) {
-                        fun save(inbox: Boolean, push: Boolean) = action.run {
-                            graph.api.put("notifications/preferences/", body("preferences" to listOf(mapOf("category" to p.str("category"), "inbox_enabled" to inbox, "push_enabled" to push))))
-                            prefs.reload()
-                        }
-                        SwitchRow("Show in the inbox", p.bool("inbox_enabled"), { save(it, p.bool("push_enabled")) })
-                        SwitchRow("Phone notification", p.bool("push_enabled"), { save(p.bool("inbox_enabled"), it) })
-                    }
-                }
-            }
-        }
-    }
-}
-
 @Composable
 fun SimpleRowPair(left: String, right: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -346,3 +212,7 @@ fun SimpleRowPair(left: String, right: String) {
         Text(right)
     }
 }
+
+// ========================================================================
+// STAFF & ROLES END
+// ========================================================================

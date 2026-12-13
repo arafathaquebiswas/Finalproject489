@@ -12,7 +12,7 @@ import org.junit.Before
 import org.junit.Test
 import java.io.File
 
-class ApiClientTest {
+class ServerConnectionTest {
     private lateinit var server: MockWebServer
     private var unauthorized = 0
     private lateinit var api: ApiClient

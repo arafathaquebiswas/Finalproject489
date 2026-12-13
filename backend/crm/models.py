@@ -1,3 +1,6 @@
+# ========================================================================
+# BUYERS & MEETINGS: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 
 
@@ -102,3 +105,7 @@ class MeetingParticipant(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["meeting", "user"], name="meeting_participant_unique")]
+
+# ========================================================================
+# BUYERS & MEETINGS: DATABASE TABLES END
+# ========================================================================

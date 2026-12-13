@@ -1,3 +1,6 @@
+# ========================================================================
+# SIGN IN (TOKENS) START
+# ========================================================================
 import hashlib
 import secrets
 from datetime import timedelta
@@ -66,3 +69,7 @@ class BearerTokenAuthentication(authentication.BaseAuthentication):
 
     def authenticate_header(self, request):
         return self.keyword
+
+# ========================================================================
+# SIGN IN (TOKENS) END
+# ========================================================================

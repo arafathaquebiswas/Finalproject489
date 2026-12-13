@@ -1,3 +1,6 @@
+# ========================================================================
+# PRODUCTION & DISPATCH: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.db.models import Q
 
@@ -101,3 +104,7 @@ class SalesReturnLine(models.Model):
     sales_return = models.ForeignKey(SalesReturn, on_delete=models.CASCADE, related_name="lines")
     order_line = models.ForeignKey("orders.OrderLine", on_delete=models.PROTECT, related_name="return_lines")
     quantity = models.PositiveIntegerField()
+
+# ========================================================================
+# PRODUCTION & DISPATCH: DATABASE TABLES END
+# ========================================================================

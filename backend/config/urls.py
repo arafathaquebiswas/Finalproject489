@@ -1,3 +1,6 @@
+# ========================================================================
+# SERVER SETTINGS: API ADDRESSES START
+# ========================================================================
 from django.urls import include, path
 
 urlpatterns = [
@@ -13,3 +16,7 @@ urlpatterns = [
     path("api/v1/", include("analytics.urls")),
     path("api/v1/", include("safety.urls")),
 ]
+
+# ========================================================================
+# SERVER SETTINGS: API ADDRESSES END
+# ========================================================================

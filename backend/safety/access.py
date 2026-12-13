@@ -1,3 +1,6 @@
+# ========================================================================
+# SAFETY: WHO MAY SEE WHAT START
+# ========================================================================
 """Who may see safety records.
 
 Staff with safety rights in a business see all its hazards and inspections. Others see
@@ -36,3 +39,7 @@ def can_view_hazard(user, hazard_id: int) -> bool:
 
 def can_view_inspection(user, inspection_id: int) -> bool:
     return inspection_qs(user).filter(pk=inspection_id).exists()
+
+# ========================================================================
+# SAFETY: WHO MAY SEE WHAT END
+# ========================================================================

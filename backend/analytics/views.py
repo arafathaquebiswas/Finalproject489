@@ -1,3 +1,6 @@
+# ========================================================================
+# DASHBOARD & EXCEL: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db import transaction
 from django.http import HttpResponse
 from rest_framework.decorators import api_view
@@ -281,3 +284,7 @@ def imports(request):
     ids = scoped_business_ids(request, Cap.SHEETS)
     qs = ImportBatch.objects.filter(business_id__in=ids).select_related("posted_by")
     return Response([excel.batch_payload(b) for b in qs[:200]])
+
+# ========================================================================
+# DASHBOARD & EXCEL: API: REQUESTS FROM THE APP END
+# ========================================================================

@@ -1,3 +1,6 @@
+# ========================================================================
+# COMPANY, USERS & ACCESS: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -18,3 +21,7 @@ urlpatterns = [
     path("files/<uuid:file_id>/", views.download_file),
     path("audit/", views.audit_log),
 ]
+
+# ========================================================================
+# COMPANY, USERS & ACCESS: API ADDRESSES END
+# ========================================================================

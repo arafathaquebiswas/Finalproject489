@@ -1,3 +1,6 @@
+# ========================================================================
+# SERVER SETTINGS: SERVER ENTRY (LIVE CONNECTIONS) START
+# ========================================================================
 import os
 
 from django.core.asgi import get_asgi_application
@@ -16,3 +19,7 @@ application = ProtocolTypeRouter(
         "websocket": TokenAuthMiddleware(URLRouter(websocket_urlpatterns)),
     }
 )
+
+# ========================================================================
+# SERVER SETTINGS: SERVER ENTRY (LIVE CONNECTIONS) END
+# ========================================================================

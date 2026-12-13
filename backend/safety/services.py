@@ -1,3 +1,6 @@
+# ========================================================================
+# SAFETY: BUSINESS RULES START
+# ========================================================================
 """Inspections and the hazard workflow.
 
 Inspections are recorded offline on the phone and submitted with a client-generated
@@ -59,6 +62,7 @@ def _photos(user, file_ids, ref_type, ref_id, business, purpose) -> list[str]:
 # ---------------------------------------------------------------- equipment
 
 
+# ---------- QR code lookup start ----------
 def find_equipment(user, code: str) -> Equipment:
     """Look up equipment from a scanned QR label or a typed code."""
     code = (code or "").strip()
@@ -121,6 +125,7 @@ def checklist_payload(c: ChecklistVersion) -> dict:
 # ---------------------------------------------------------------- inspections
 
 
+# ---------- Inspection submit start ----------
 def submit_inspection(user, data) -> tuple[Inspection, bool]:
     client_uuid = _uuid(data.get("client_uuid"), "client_uuid")
     existing = Inspection.objects.filter(client_uuid=client_uuid).first()
@@ -267,6 +272,7 @@ def _notify_critical(hazard: Hazard, actor) -> None:
     )
 
 
+# ---------- Hazard report start ----------
 def report(user, data) -> tuple[Hazard, bool]:
     client_uuid = data.get("client_uuid")
     if client_uuid not in (None, ""):
@@ -340,6 +346,7 @@ def _event(hazard, actor, kind, from_status, note="", evidence=None):
     )
 
 
+# ---------- Hazard assign start ----------
 def assign(user, hazard_id, data) -> Hazard:
     with transaction.atomic():
         hazard = Hazard.objects.select_for_update().filter(pk=hazard_id).first()
@@ -377,6 +384,7 @@ def assign(user, hazard_id, data) -> Hazard:
     return hazard
 
 
+# ---------- Hazard resolve start ----------
 def resolve(user, hazard_id, data) -> Hazard:
     with transaction.atomic():
         hazard = _locked(user, hazard_id, HS.ASSIGNED)
@@ -408,6 +416,7 @@ def resolve(user, hazard_id, data) -> Hazard:
     return hazard
 
 
+# ---------- Hazard verify start ----------
 def review(user, hazard_id, data, approve: bool) -> Hazard:
     with transaction.atomic():
         hazard = _locked(user, hazard_id, HS.RESOLVED)
@@ -538,3 +547,7 @@ def hazard_payload(h: Hazard, today=None, detail=False) -> dict:
             }
         )
     return out
+
+# ========================================================================
+# SAFETY: BUSINESS RULES END
+# ========================================================================

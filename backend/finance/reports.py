@@ -1,3 +1,6 @@
+# ========================================================================
+# PROFIT & CAPITAL REPORTS START
+# ========================================================================
 """Profit, cost and capital figures.
 
 Cost allocation to partial deliveries (docs/BUSINESS-RULES.md, "Order costing"):
@@ -197,3 +200,7 @@ def finance_figures(business_ids, start, end) -> dict[int, dict]:
             "financing_net": money(sum((v for (b, k), v in period_cash.items() if b == bid and k in FINANCING), ZERO)),
         }
     return figures
+
+# ========================================================================
+# PROFIT & CAPITAL REPORTS END
+# ========================================================================

@@ -1,3 +1,6 @@
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.db.models import Q
 
@@ -75,3 +78,7 @@ class Expense(models.Model):
             models.UniqueConstraint(fields=["business", "source_ref"], condition=~Q(source_ref=""), name="expense_source_ref_unique"),
             models.UniqueConstraint(fields=["business", "client_ref"], condition=~Q(client_ref=""), name="expense_client_ref_unique"),
         ]
+
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: DATABASE TABLES END
+# ========================================================================

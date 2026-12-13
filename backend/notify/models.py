@@ -1,3 +1,6 @@
+# ========================================================================
+# NOTIFICATIONS: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.utils import timezone
 
@@ -83,3 +86,7 @@ class PushDelivery(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["notification", "device"], name="one_push_per_device")]
         indexes = [models.Index(fields=["status", "next_attempt_at"])]
+
+# ========================================================================
+# NOTIFICATIONS: DATABASE TABLES END
+# ========================================================================

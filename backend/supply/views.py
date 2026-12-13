@@ -1,3 +1,6 @@
+# ========================================================================
+# STOCK & PURCHASING: API: REQUESTS FROM THE APP START
+# ========================================================================
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
@@ -173,3 +176,7 @@ def movements(request):
     if request.query_params.get("location"):
         qs = qs.filter(location_id=as_int(request.query_params["location"], "location"))
     return Response([services.movement_payload(m) for m in qs[:500]])
+
+# ========================================================================
+# STOCK & PURCHASING: API: REQUESTS FROM THE APP END
+# ========================================================================

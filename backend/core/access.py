@@ -1,3 +1,6 @@
+# ========================================================================
+# COMPANY, USERS & ACCESS: WHO MAY SEE WHAT START
+# ========================================================================
 """Role-based access: which capabilities a user holds in which business.
 
 This is the single place that maps roles to permissions. Every API view checks
@@ -142,3 +145,7 @@ def staff_user_ids(business_id, cap: Cap) -> list[int]:
         if cap in caps:
             ids.add(m.user_id)
     return sorted(ids)
+
+# ========================================================================
+# COMPANY, USERS & ACCESS: WHO MAY SEE WHAT END
+# ========================================================================

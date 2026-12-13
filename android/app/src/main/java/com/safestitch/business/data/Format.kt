@@ -11,6 +11,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.UUID
 
+// ========================================================================
+// FORMATS START
+// How money, dates and numbers are shown and checked.
+// ========================================================================
+
 /**
  * Display rules. Money stays a decimal string from the server and is only formatted here,
  * never converted to floating point. Times are shown in the company's time zone.
@@ -100,3 +105,7 @@ fun validQuantity(text: String, decimals: Int = 3): Boolean {
     val d = runCatching { BigDecimal(text.trim()) }.getOrNull() ?: return false
     return d.signum() > 0 && d.scale() <= decimals
 }
+
+// ========================================================================
+// FORMATS END
+// ========================================================================

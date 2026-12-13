@@ -1,3 +1,6 @@
+# ========================================================================
+# DEMO DATA (DEV SEED) START
+# ========================================================================
 """DEVELOPMENT SEED — never run against a real company's database.
 
 Creates a clearly labelled demo company with two businesses (A and B), one account for
@@ -116,3 +119,7 @@ class Command(BaseCommand):
         os.chmod(CREDENTIALS, 0o600)
         self.stdout.write(self.style.SUCCESS(f"Dev seed created: {len(accounts)} accounts in 2 businesses."))
         self.stdout.write(f"Usernames and passwords were written to {CREDENTIALS} (owner-only). They are not shown here.")
+
+# ========================================================================
+# DEMO DATA (DEV SEED) END
+# ========================================================================

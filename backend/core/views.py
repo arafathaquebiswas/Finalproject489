@@ -1,3 +1,6 @@
+# ========================================================================
+# COMPANY, USERS & ACCESS: API: REQUESTS FROM THE APP START
+# ========================================================================
 import secrets
 from datetime import timedelta
 from zoneinfo import ZoneInfo
@@ -113,6 +116,7 @@ def setup(request):
     return Response({"token": token, "me": me_payload(boss)}, status=201)
 
 
+# ---------- Sign in start ----------
 @api_view(["POST"])
 @permission_classes([AllowAny])
 @throttle_classes([LoginThrottle])
@@ -166,6 +170,7 @@ def _demo_role(user: User) -> tuple[str, str]:
     return " + ".join(ordered), "; ".join(f"{r} in {', '.join(labels[r])}" for r in ordered)
 
 
+# ---------- Demo accounts start ----------
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def demo_accounts(request):
@@ -267,6 +272,7 @@ def _may_manage(user, membership_role: str, business_id: int) -> None:
         raise PermissionDenied("Only the Main Boss grants or changes the Business Holder role.")
 
 
+# ---------- Staff & roles start ----------
 @api_view(["GET", "POST"])
 def staff(request):
     user = request.user
@@ -391,6 +397,7 @@ def people(request):
     )
 
 
+# ---------- Photo upload start ----------
 @api_view(["POST"])
 def upload_file(request):
     user = request.user
@@ -456,3 +463,7 @@ def audit_log(request):
             for e in qs.select_related("actor")[:300]
         ]
     )
+
+# ========================================================================
+# COMPANY, USERS & ACCESS: API: REQUESTS FROM THE APP END
+# ========================================================================

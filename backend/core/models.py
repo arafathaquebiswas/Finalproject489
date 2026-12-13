@@ -1,3 +1,6 @@
+# ========================================================================
+# COMPANY, USERS & ACCESS: DATABASE TABLES START
+# ========================================================================
 import uuid
 from pathlib import Path
 
@@ -161,3 +164,7 @@ def next_number(business: Business, name: str, prefix: str) -> str:
     seq.last += 1
     seq.save(update_fields=["last"])
     return f"{business.code}-{prefix}-{seq.last:05d}"
+
+# ========================================================================
+# COMPANY, USERS & ACCESS: DATABASE TABLES END
+# ========================================================================

@@ -114,8 +114,15 @@ import kotlinx.serialization.json.JsonObject
 
 // ---------------------------------------------------------------- shared state
 
+// ========================================================================
+// SHARED SCREEN PARTS START
+// Buttons, forms, lists, dialogs, charts and downloads used by every screen.
+// ========================================================================
+
 val LocalGraph = compositionLocalOf<AppGraph> { error("No AppGraph") }
+
 val LocalNav = compositionLocalOf<Navigator> { error("No Navigator") }
+
 val LocalSnack = compositionLocalOf { SnackbarHostState() }
 
 @Composable
@@ -634,109 +641,6 @@ fun displayName(context: Context, uri: Uri): String {
     return uri.lastPathSegment ?: "file"
 }
 
-/** Re-encodes a photo upright at most 1600 px wide or high, as JPEG, to keep uploads small. */
-suspend fun shrinkPhoto(file: File): File = withContext(Dispatchers.IO) {
-    runCatching {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(file.path, bounds)
-        var sample = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 3200) sample *= 2
-        val bitmap = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@runCatching
-        val rotation = when (ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
-            ExifInterface.ORIENTATION_ROTATE_90 -> 90f
-            ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-            ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-            else -> 0f
-        }
-        val scale = minOf(1f, 1600f / maxOf(bitmap.width, bitmap.height))
-        val matrix = Matrix().apply { postRotate(rotation); postScale(scale, scale) }
-        val out = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-        file.outputStream().use { out.compress(Bitmap.CompressFormat.JPEG, 85, it) }
-    }
-    file
-}
-
-/** Opens this app's page in the phone's Settings, where a refused permission can be allowed again. */
-fun openAppSettings(context: Context) {
-    val intent = Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
-    // Opened from a screen it stays in this app's task, so Back returns here rather than into
-    // whatever Settings pages were open before.
-    var c = context
-    while (c is android.content.ContextWrapper && c !is android.app.Activity) c = c.baseContext
-    if (c !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    c.startActivity(intent)
-}
-
-/**
- * Camera capture into this account's private photo folder. Returns a function that opens the camera.
- *
- * The app declares the camera permission (for QR scanning), so Android refuses to start the camera
- * app while that permission is refused. The permission is therefore asked for first; if it stays
- * refused, the person is told how to continue instead of the app closing.
- */
-@Composable
-fun rememberTakePhoto(onPhoto: (File) -> Unit): () -> Unit {
-    val context = LocalContext.current
-    val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val snack = LocalSnack.current
-    var pending by rememberSaveable { mutableStateOf<String?>(null) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        val path = pending
-        pending = null
-        if (ok && path != null) scope.launch { onPhoto(shrinkPhoto(File(path))) }
-    }
-
-    fun refused() {
-        scope.launch {
-            val choice = snack.showSnackbar(
-                "Camera permission is off. Use Choose photo, or allow the camera in Settings.",
-                actionLabel = "Settings",
-                withDismissAction = true,
-            )
-            if (choice == SnackbarResult.ActionPerformed) openAppSettings(context)
-        }
-    }
-
-    fun openCamera() {
-        val dir = graph.account?.photos ?: return
-        val file = File(dir, "photo-${System.currentTimeMillis()}.jpg")
-        pending = file.path
-        try {
-            launcher.launch(FileProvider.getUriForFile(context, context.packageName + ".files", file))
-        } catch (e: SecurityException) {
-            pending = null
-            refused()
-        } catch (e: ActivityNotFoundException) {
-            pending = null
-            scope.launch { snack.showSnackbar("This phone has no camera app. Use Choose photo instead.") }
-        }
-    }
-
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) openCamera() else refused()
-    }
-    return {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCamera()
-        else permission.launch(Manifest.permission.CAMERA)
-    }
-}
-
-/** Picks an image from the gallery into this account's private photo folder. */
-@Composable
-fun rememberPickPhoto(onPhoto: (File) -> Unit): () -> Unit {
-    val context = LocalContext.current
-    val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        val dir = graph.account?.photos
-        if (uri != null && dir != null) scope.launch {
-            runCatching { onPhoto(shrinkPhoto(copyIn(context, uri, File(dir, "photo-${System.currentTimeMillis()}.jpg")))) }
-        }
-    }
-    return { launcher.launch("image/*") }
-}
-
 @Composable
 fun FileLink(file: JsonObject?, label: String? = null) {
     if (file == null || file.str("id").isEmpty()) return
@@ -870,3 +774,7 @@ fun Point(label: String, value: String?): Point = Point(label, value?.toDoubleOr
 fun Gap(h: Int = 8) = Spacer(Modifier.height(h.dp))
 
 fun LocalDate.iso(): String = toString()
+
+// ========================================================================
+// SHARED SCREEN PARTS END
+// ========================================================================

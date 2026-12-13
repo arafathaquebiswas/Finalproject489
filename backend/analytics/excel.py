@@ -1,3 +1,6 @@
+# ========================================================================
+# EXCEL SHEETS START
+# ========================================================================
 """Reading uploaded .xlsx files, charting them, and posting rows to the accounts.
 
 Workbooks are untrusted input:
@@ -552,3 +555,7 @@ def batch_payload(b: ImportBatch) -> dict:
         "posted_by": user_brief(b.posted_by),
         "posted_at": iso(b.posted_at),
     }
+
+# ========================================================================
+# EXCEL SHEETS END
+# ========================================================================

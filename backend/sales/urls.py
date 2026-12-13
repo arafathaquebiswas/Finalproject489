@@ -1,3 +1,6 @@
+# ========================================================================
+# INVOICES & PAYMENTS: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -11,3 +14,7 @@ urlpatterns = [
     path("statements/", views.statement),
     path("sales/summary/", views.summary),
 ]
+
+# ========================================================================
+# INVOICES & PAYMENTS: API ADDRESSES END
+# ========================================================================

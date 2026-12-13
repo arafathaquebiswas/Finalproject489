@@ -1,3 +1,6 @@
+# ========================================================================
+# PRODUCTION & DISPATCH: BUSINESS RULES START
+# ========================================================================
 """Production jobs, stage counts, dispatches and returns.
 
 Rules:
@@ -384,3 +387,7 @@ def assign(user, job, assignee_id) -> Job:
             exclude=user.id,
         )
     return job
+
+# ========================================================================
+# PRODUCTION & DISPATCH: BUSINESS RULES END
+# ========================================================================

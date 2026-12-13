@@ -1,3 +1,6 @@
+# ========================================================================
+# STOCK & PURCHASING: BUSINESS RULES START
+# ========================================================================
 """Purchasing, goods received, material issues, supplier payments and stock."""
 
 from datetime import timedelta
@@ -332,3 +335,7 @@ def stock_balances(business_ids, location_id=None, kind=None):
         }
         for r in rows
     ]
+
+# ========================================================================
+# STOCK & PURCHASING: BUSINESS RULES END
+# ========================================================================

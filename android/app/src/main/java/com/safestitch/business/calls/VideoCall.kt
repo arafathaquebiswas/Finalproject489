@@ -71,10 +71,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
-private val ENDED = setOf("ENDED", "MISSED", "DECLINED", "CANCELLED", "FAILED")
+// ========================================================================
+// VIDEO CALL START
+// The voice or video call screen (LiveKit).
+// ========================================================================
+
+internal val ENDED = setOf("ENDED", "MISSED", "DECLINED", "CANCELLED", "FAILED")
 
 private enum class Phase { PREPARING, CONNECTING, CONNECTED, RECONNECTING, ENDED, FAILED }
 
+// ---------- Video call screen start ----------
 /**
  * A voice or video call over LiveKit. The server decides who may join: it hands out a
  * short-lived room token only to invited people of the right business, so a person who was
@@ -370,5 +376,8 @@ private fun VideoView(room: Room, track: VideoTrack, mirror: Boolean, modifier: 
     AndroidView(factory = { renderer }, modifier = modifier, update = { it.setMirror(mirror) })
 }
 
-private fun granted(context: Context, permission: String) = ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+internal fun granted(context: Context, permission: String) = ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
+// ========================================================================
+// VIDEO CALL END
+// ========================================================================

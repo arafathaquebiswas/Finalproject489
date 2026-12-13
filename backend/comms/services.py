@@ -1,3 +1,6 @@
+# ========================================================================
+# MESSAGES & VIDEO CALL: BUSINESS RULES START
+# ========================================================================
 """Who may see a conversation, and sending, delivery and read receipts.
 
 Access is decided from the user's current rights each time, not from the participant
@@ -374,3 +377,7 @@ def thread_payload(t: Thread, viewer, detail=False) -> dict:
             for p in t.participants.select_related("user").order_by("joined_at")
         ]
     return out
+
+# ========================================================================
+# MESSAGES & VIDEO CALL: BUSINESS RULES END
+# ========================================================================

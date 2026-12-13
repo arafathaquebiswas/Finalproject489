@@ -1,3 +1,6 @@
+# ========================================================================
+# BACKGROUND JOBS START
+# ========================================================================
 """Background jobs, run as a separate process next to the web server.
 
     python manage.py run_scheduler            # loop every 15 seconds
@@ -58,3 +61,7 @@ class Command(BaseCommand):
             if any(v not in (0, None, {}) for v in results.values()):
                 log.info("Scheduler pass: %s", results)
             time.sleep(max(interval, 1))
+
+# ========================================================================
+# BACKGROUND JOBS END
+# ========================================================================

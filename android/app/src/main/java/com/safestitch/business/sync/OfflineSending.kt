@@ -30,6 +30,11 @@ import kotlinx.serialization.json.JsonPrimitive
 import java.io.File
 import java.util.concurrent.TimeUnit
 
+// ========================================================================
+// OFFLINE SENDING START
+// Sends saved work to the server when the internet comes back.
+// ========================================================================
+
 /** A file to upload before the queued request is sent; its id is written at [target] in the body. */
 @Serializable
 data class QueuedFile(
@@ -143,3 +148,7 @@ class OutboxWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         return if (graph.outbox.flush()) Result.success() else Result.retry()
     }
 }
+
+// ========================================================================
+// OFFLINE SENDING END
+// ========================================================================

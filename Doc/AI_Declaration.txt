@@ -262,46 +262,55 @@ android/app/src/main/java/com/safestitch/business/.)
 
 File: android/.../business/AppCore.kt
 Section: app start, sign-in state, sign-out, badges
-File: android/.../business/data/Api.kt
+File: android/.../business/data/ServerConnection.kt
 Section: server connection (OkHttp) and error messages
-File: android/.../business/data/Session.kt
+File: android/.../business/data/SignInSessionAndRoles.kt
 Section: encrypted sign-in token, roles and permissions
-File: android/.../business/data/Local.kt
-Section: Room database (outbox, inspection drafts, cache)
+File: android/.../business/data/OfflineDatabase.kt
+Section: phone database (outbox, inspection drafts, cache)
 File: android/.../business/data/Format.kt, Json.kt
 Section: money and date formats, JSON helpers
-File: android/.../business/sync/Outbox.kt
-Section: offline queue and sending (WorkManager)
-File: android/.../business/realtime/EventSocket.kt
+File: android/.../business/sync/OfflineSending.kt
+Section: sends saved work when the network returns
+File: android/.../business/realtime/LiveUpdates.kt
 Section: live updates over WebSocket
-File: android/.../business/notify/Notify.kt
+File: android/.../business/notify/PhoneNotifications.kt
 Section: phone notifications and optional push (FCM)
-File: android/.../business/calls/CallScreen.kt
-Section: voice and video calls (LiveKit)
-File: android/.../business/ui/Nav.kt
-Section: screens, back stack, role-based home tiles
-File: android/.../business/ui/AuthScreens.kt
-Section: sign-in, demo accounts, server address, setup
-File: android/.../business/ui/SafetyScreens.kt
-Section: QR/barcode scanner, labels, inspections, hazards
-File: android/.../business/ui/Components.kt
-Section: shared UI, camera photos, charts, downloads
-File: android/.../business/ui/CrmScreens.kt
-Section: buyers and meetings
-File: android/.../business/ui/OrderScreens.kt
+File: android/.../business/calls/VideoCall.kt
+Section: voice and video call screen (LiveKit)
+File: android/.../business/ui/Navigation.kt
+Section: list of screens and moving between them
+File: android/.../business/ui/SignIn.kt
+Section: sign-in, demo accounts, server settings, setup
+File: android/.../business/ui/Home.kt, Account.kt,
+NotSentYet.kt
+Section: home tiles per role, account page, offline queue
+File: android/.../business/ui/Businesses.kt,
+StaffAndRoles.kt, AuditLog.kt, Inbox.kt
+Section: businesses, staff and roles, audit log, inbox
+File: android/.../business/ui/Buyers.kt, Meetings.kt
+Section: buyers and notes, meetings
+File: android/.../business/ui/Catalogue.kt, Orders.kt
 Section: catalogue and orders
-File: android/.../business/ui/OpsScreens.kt
-Section: purchasing, stock, production, dispatch
-File: android/.../business/ui/MoneyScreens.kt
-Section: invoices, payments, cashbook, expenses
-File: android/.../business/ui/DashboardScreens.kt
-Section: dashboards, records, Excel sheets
-File: android/.../business/ui/ChatScreens.kt
-Section: buyer and team conversations
-File: android/.../business/ui/AdminScreens.kt
-Section: businesses, staff and roles, audit, inbox
-File: android/.../business/ui/Theme.kt
-Section: colours and theme
+File: android/.../business/ui/StockAndPurchasing.kt,
+Production.kt
+Section: purchasing and stock, production and dispatch
+File: android/.../business/ui/InvoicesAndPayments.kt,
+CashbookAndExpenses.kt
+Section: invoices and payments, cashbook and expenses
+File: android/.../business/ui/Dashboard.kt,
+ExcelSheets.kt
+Section: dashboards and records, Excel sheets
+File: android/.../business/ui/MessagesAndVideoCall.kt
+Section: buyer and team chats, starting and answering calls
+File: android/.../business/ui/Safety.kt, QrCode.kt,
+Inspections.kt, Hazards.kt, Equipment.kt
+Section: safety, QR/barcode scanner and labels,
+inspections, hazards, equipment
+File: android/.../business/ui/PhotoStore.kt
+Section: taking, picking and shrinking photos
+File: android/.../business/ui/Components.kt, Theme.kt
+Section: shared screen parts, charts, colours and theme
 File: android/app/build.gradle.kts,
 android/gradle/libs.versions.toml,
 android/app/src/main/AndroidManifest.xml

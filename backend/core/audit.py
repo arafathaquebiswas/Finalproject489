@@ -1,3 +1,6 @@
+# ========================================================================
+# AUDIT LOG START
+# ========================================================================
 from .api import jsonable
 from .models import AuditEvent
 
@@ -15,3 +18,7 @@ def audit(actor, action: str, target=None, business=None, company=None, **data) 
         target_id=str(target.pk) if target is not None else "",
         data=jsonable(data),
     )
+
+# ========================================================================
+# AUDIT LOG END
+# ========================================================================

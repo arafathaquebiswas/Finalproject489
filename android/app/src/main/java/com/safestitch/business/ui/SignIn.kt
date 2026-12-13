@@ -38,8 +38,14 @@ import com.safestitch.business.data.str
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
+// ========================================================================
+// SIGN IN START
+// Sign in, demo accounts, server settings, company setup, change password.
+// ========================================================================
+
 private enum class AuthStep { LOGIN, SERVER, SETUP }
 
+// ---------- Sign in flow start ----------
 /** Sign-in for every role, server address, and the one-time company setup. */
 @Composable
 fun AuthFlow(sessionEnded: Boolean) {
@@ -84,6 +90,7 @@ fun AuthFlow(sessionEnded: Boolean) {
     }
 }
 
+// ---------- Sign in form and demo accounts start ----------
 @Composable
 private fun LoginForm(sessionEnded: Boolean, needsSetup: Boolean, serverProblem: String?, onServer: () -> Unit, onSetup: () -> Unit, onRetry: () -> Unit) {
     val graph = LocalGraph.current
@@ -143,6 +150,7 @@ private fun LoginForm(sessionEnded: Boolean, needsSetup: Boolean, serverProblem:
     Note("Staff accounts are created by the Main Boss or a Business Holder; buyer logins by a seller. Ask them for a temporary password.")
 }
 
+// ---------- Server settings start ----------
 @Composable
 private fun ServerForm(onDone: () -> Unit) {
     val graph = LocalGraph.current
@@ -169,6 +177,7 @@ private fun ServerForm(onDone: () -> Unit) {
     TextButton(onClick = onDone) { Text("Back to sign in") }
 }
 
+// ---------- Company setup (first run) start ----------
 /** First run only: creates the company and the Main Boss account. The server refuses it afterwards. */
 @Composable
 private fun SetupForm(onBack: () -> Unit) {
@@ -208,6 +217,7 @@ private fun SetupForm(onBack: () -> Unit) {
     TextButton(onClick = onBack) { Text("Back to sign in") }
 }
 
+// ---------- Change password screen start ----------
 @Composable
 fun ChangePasswordScreen(forced: Boolean) {
     val graph = LocalGraph.current
@@ -241,3 +251,7 @@ fun ChangePasswordScreen(forced: Boolean) {
         Page("Change password") { padding -> Body(padding) { content() } }
     }
 }
+
+// ========================================================================
+// SIGN IN END
+// ========================================================================

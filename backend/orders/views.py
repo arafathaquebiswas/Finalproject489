@@ -1,3 +1,6 @@
+# ========================================================================
+# CATALOGUE & ORDERS: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db.models import Prefetch
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound, PermissionDenied
@@ -148,3 +151,7 @@ def order_action(request, order_id, action):
     ACTIONS[action](request.user, order_id, request.data)
     order = _with_related(Order.objects.filter(pk=order_id)).get()
     return Response(services.order_payload(order, request.user, detail=True))
+
+# ========================================================================
+# CATALOGUE & ORDERS: API: REQUESTS FROM THE APP END
+# ========================================================================

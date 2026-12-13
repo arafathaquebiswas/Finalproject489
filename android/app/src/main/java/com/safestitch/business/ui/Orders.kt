@@ -51,135 +51,21 @@ import kotlinx.serialization.json.JsonObject
 import java.io.File
 import java.math.BigDecimal
 
-// ---------------------------------------------------------------- catalogue
-
-@Composable
-fun CatalogScreen() {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val me = currentMe()
-    var business by rememberSaveable { mutableStateOf<Int?>(null) }
-    var q by rememberSaveable { mutableStateOf("") }
-    val list = rememberLoad(business, q) { graph.api.get("catalog/", mapOf("business" to business, "q" to q)).asObjs() }
-    val businesses = rememberLoad(me.isCustomer) { if (me.isCustomer) graph.api.get("businesses/").asObjs() else emptyList() }
-    Page(
-        "Catalogue",
-        fab = {
-            if (me.can(Cap.CATALOG_MANAGE)) ExtendedFloatingActionButton(onClick = { nav.go(Screen.NewGarment) }, icon = { Icon(Icons.Filled.Add, null) }, text = { Text("New style") })
-            else if (me.isCustomer) ExtendedFloatingActionButton(onClick = { nav.go(Screen.NewOrder(business)) }, icon = { Icon(Icons.Filled.Add, null) }, text = { Text("New order") })
-        },
-    ) { padding ->
-        ListBody(padding) {
-            item { BusinessPicker(null, business, { business = it }) }
-            item { Field(q, { q = it }, "Search style or name") }
-            item { LoadBox(list) { if (it.isEmpty()) EmptyState("No styles in the catalogue yet.") } }
-            items(list.data ?: emptyList(), key = { it.int("id") }) { g ->
-                val bizName = me.biz(g.int("business"))?.code ?: businesses.data?.firstOrNull { it.int("id") == g.int("business") }?.str("code") ?: ""
-                ListRow(
-                    "${g.str("style_code")} · ${g.str("name")}",
-                    "$bizName · from ${Fmt.money(g.str("base_price"))}" +
-                        (if (g.strings("colours").isNotEmpty()) " · ${g.strings("colours").joinToString("/")}" else "") +
-                        (if (g.strings("sizes").isNotEmpty()) " · ${g.strings("sizes").joinToString("/")}" else ""),
-                    trailing = { if (!g.bool("is_active")) StatusChip("INACTIVE", "Hidden") },
-                    onClick = { nav.go(Screen.Garment(g.int("id"))) },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun GarmentScreen(id: Int) {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val me = currentMe()
-    val action = rememberAction()
-    val garment = rememberLoad(id) { graph.api.get("catalog/$id/").asObj() }
-    var price by rememberSaveable { mutableStateOf("") }
-    Page("Style") { padding ->
-        Body(padding) {
-            LoadBox(garment) { g ->
-                val manage = me.can(Cap.CATALOG_MANAGE, g.int("business"))
-                SectionCard("${g.str("style_code")} · ${g.str("name")}") {
-                    KV("Category", g.str("category").ifEmpty { "—" })
-                    KV("Base price per piece", Fmt.money(g.str("base_price")))
-                    KV("Colours", g.strings("colours").joinToString(", ").ifEmpty { "Any" })
-                    KV("Sizes", g.strings("sizes").joinToString(", ").ifEmpty { "Any" })
-                    if (g.str("description").isNotEmpty()) Text(g.str("description"))
-                    FileLink(g.objOrNull("image"), "View photo")
-                }
-                if (me.isCustomer) ActionButton("Order this style", action, Modifier.fillMaxWidth()) { nav.go(Screen.NewOrder(g.int("business"), id)) }
-                if (manage) SectionCard("Manage") {
-                    Field(price, { price = it }, "New base price", keyboard = KeyboardType.Decimal, error = if (price.isNotEmpty() && !validMoney(price)) "Up to two decimals, more than zero" else null)
-                    ActionButton("Save price", action, enabled = validMoney(price)) {
-                        action.run("Saved") { graph.api.patch("catalog/$id/", body("base_price" to price)); price = ""; garment.reload() }
-                    }
-                    SwitchRow("Shown to buyers", g.bool("is_active"), { v -> action.run { graph.api.patch("catalog/$id/", body("is_active" to v)); garment.reload() } })
-                }
-            }
-        }
-    }
-}
+// ========================================================================
+// ORDERS START
+// New order, order list, order page (confirm, reject, change terms), revisions.
+// ========================================================================
 
 /** Uploads a private file for a purpose and returns its id. */
 suspend fun uploadFile(graph: com.safestitch.business.AppGraph, file: File, name: String, mime: String, purpose: String, business: Int?, clientRef: String): String =
     graph.api.upload("files/", file, name, mime, mapOf("purpose" to purpose, "business" to business, "client_ref" to clientRef)).asObj().str("id")
-
-@Composable
-fun NewGarmentScreen() {
-    val graph = LocalGraph.current
-    val nav = LocalNav.current
-    val action = rememberAction()
-    val key = rememberSaveable { Fmt.newKey() }
-    var business by rememberSaveable { mutableStateOf<Int?>(null) }
-    var style by rememberSaveable { mutableStateOf("") }
-    var name by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf("") }
-    var description by rememberSaveable { mutableStateOf("") }
-    var sizes by rememberSaveable { mutableStateOf("S, M, L, XL") }
-    var colours by rememberSaveable { mutableStateOf("") }
-    var price by rememberSaveable { mutableStateOf("") }
-    var photo by rememberSaveable { mutableStateOf<String?>(null) }
-    val take = rememberTakePhoto { photo = it.path }
-    val pick = rememberPickPhoto { photo = it.path }
-    fun split(s: String) = s.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-    Page("New style") { padding ->
-        Body(padding) {
-            BusinessPicker(Cap.CATALOG_MANAGE, business, { business = it }, allowAll = false)
-            Field(style, { style = it.trim() }, "Style code", error = action.field("style_code"))
-            Field(name, { name = it }, "Name", error = action.field("name"))
-            Field(category, { category = it }, "Category (polo, denim, jacket…)")
-            Field(description, { description = it }, "Description", singleLine = false)
-            Field(sizes, { sizes = it }, "Sizes, separated by commas", error = action.field("sizes"))
-            Field(colours, { colours = it }, "Colours, separated by commas", error = action.field("colours"))
-            Field(price, { price = it }, "Base price per piece (${Fmt.currency})", keyboard = KeyboardType.Decimal, error = action.field("base_price"))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = take) { Text("Take photo") }
-                OutlinedButton(onClick = pick) { Text("Choose photo") }
-            }
-            photo?.let { Note("Photo attached: ${File(it).name}") }
-            ActionButton("Add to catalogue", action, Modifier.fillMaxWidth(), enabled = business != null && style.isNotBlank() && name.isNotBlank() && validMoney(price)) {
-                action.run {
-                    val image = photo?.let { uploadFile(graph, File(it), "$style.jpg", "image/jpeg", "CATALOG", business, "$key:img") }
-                    val g = graph.api.post(
-                        "catalog/",
-                        body("business" to business, "style_code" to style, "name" to name, "category" to category, "description" to description,
-                            "sizes" to split(sizes), "colours" to split(colours), "base_price" to price, "image" to image),
-                    ).asObj()
-                    nav.replace(Screen.Garment(g.int("id")))
-                }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- placing an order (customer)
 
 @Serializable
 data class LineDraft(val garment: Int, val colour: String = "", val size: String = "", val quantity: String = "", val price: String = "")
 
 private val lineList = ListSerializer(LineDraft.serializer())
 
+// ---------- New order screen start ----------
 @Composable
 fun NewOrderScreen(screen: Screen.NewOrder) {
     val graph = LocalGraph.current
@@ -277,8 +163,7 @@ fun guessMime(name: String): String = when (name.substringAfterLast('.', "").low
     else -> "application/octet-stream"
 }
 
-// ---------------------------------------------------------------- orders list
-
+// ---------- Orders list screen start ----------
 @Composable
 fun OrdersScreen(awaiting: Boolean) {
     val graph = LocalGraph.current
@@ -312,8 +197,7 @@ fun OrdersScreen(awaiting: Boolean) {
     }
 }
 
-// ---------------------------------------------------------------- order detail
-
+// ---------- Order page (confirm, reject, change terms) start ----------
 @Composable
 fun OrderScreen(id: Int) {
     val graph = LocalGraph.current
@@ -405,6 +289,7 @@ fun OrderScreen(id: Int) {
     }
 }
 
+// ---------- Order: production and delivery card start ----------
 @Composable
 private fun DeliveryCard(o: JsonObject, d: JsonObject) {
     val nav = LocalNav.current
@@ -432,6 +317,7 @@ private fun DeliveryCard(o: JsonObject, d: JsonObject) {
     }
 }
 
+// ---------- Order: invoicing and payment card start ----------
 @Composable
 private fun SalesCard(o: JsonObject, s: JsonObject) {
     val nav = LocalNav.current
@@ -452,6 +338,7 @@ private fun SalesCard(o: JsonObject, s: JsonObject) {
     }
 }
 
+// ---------- Order: profitability card start ----------
 @Composable
 private fun ProfitCard(p: JsonObject) {
     val c = p.str("currency")
@@ -470,6 +357,7 @@ private fun ProfitCard(p: JsonObject) {
     }
 }
 
+// ---------- Change terms / counter-offer screen start ----------
 /** Seller proposes new terms, or the buyer counters them. */
 @Composable
 fun ReviseOrderScreen(id: Int, counter: Boolean) {
@@ -530,3 +418,7 @@ fun MoneyLine(label: String, value: String?, currency: String? = null) =
 
 @Composable
 fun Title(text: String) = Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+
+// ========================================================================
+// ORDERS END
+// ========================================================================

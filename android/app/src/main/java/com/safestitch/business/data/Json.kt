@@ -13,6 +13,11 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.longOrNull
 
+// ========================================================================
+// JSON HELPERS START
+// Reading and building the data sent to and from the server.
+// ========================================================================
+
 /**
  * The API returns plain JSON. Screens read it through these small helpers instead of a
  * data class per response, so a new field on the server never breaks an older app.
@@ -28,20 +33,33 @@ fun parseJson(text: String): JsonElement = if (text.isBlank()) JsonNull else App
 private fun JsonElement?.prim(): JsonPrimitive? = (this as? JsonPrimitive)?.takeUnless { it is JsonNull }
 
 fun JsonObject.str(key: String): String = this[key].prim()?.contentOrNull ?: ""
+
 fun JsonObject.strOrNull(key: String): String? = this[key].prim()?.contentOrNull
+
 fun JsonObject.int(key: String): Int = this[key].prim()?.let { it.intOrNull ?: it.contentOrNull?.toIntOrNull() } ?: 0
+
 fun JsonObject.intOrNull(key: String): Int? = this[key].prim()?.let { it.intOrNull ?: it.contentOrNull?.toIntOrNull() }
+
 fun JsonObject.long(key: String): Long = this[key].prim()?.longOrNull ?: 0L
+
 fun JsonObject.longOrNull(key: String): Long? = this[key].prim()?.longOrNull
+
 fun JsonObject.bool(key: String): Boolean = this[key].prim()?.booleanOrNull ?: false
+
 fun JsonObject.obj(key: String): JsonObject = this[key] as? JsonObject ?: JsonObject(emptyMap())
+
 fun JsonObject.objOrNull(key: String): JsonObject? = this[key] as? JsonObject
+
 fun JsonObject.arr(key: String): List<JsonElement> = (this[key] as? JsonArray) ?: emptyList()
+
 fun JsonObject.objs(key: String): List<JsonObject> = arr(key).filterIsInstance<JsonObject>()
+
 fun JsonObject.strings(key: String): List<String> = arr(key).mapNotNull { it.prim()?.contentOrNull }
+
 fun JsonObject.has(key: String): Boolean = this[key] != null && this[key] !is JsonNull
 
 fun JsonElement.asObj(): JsonObject = this as? JsonObject ?: JsonObject(emptyMap())
+
 fun JsonElement.asObjs(): List<JsonObject> = (this as? JsonArray)?.filterIsInstance<JsonObject>() ?: emptyList()
 
 /** Display text of a JSON value (numbers and strings exactly as the server wrote them). */
@@ -94,3 +112,7 @@ fun setPath(obj: JsonElement, path: List<String>, value: JsonElement): JsonEleme
 }
 
 fun setPath(obj: JsonElement, dotted: String, value: JsonElement): JsonElement = setPath(obj, dotted.split('.'), value)
+
+// ========================================================================
+// JSON HELPERS END
+// ========================================================================

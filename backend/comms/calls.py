@@ -1,3 +1,6 @@
+# ========================================================================
+# VIDEO CALL START
+# ========================================================================
 """Audio and video calls on LiveKit.
 
 The server decides who may be in a room: a LiveKit token is issued only to a person
@@ -36,6 +39,7 @@ def configured() -> bool:
     return bool(settings.LIVEKIT_API_KEY and settings.LIVEKIT_API_SECRET and settings.LIVEKIT_URL)
 
 
+# ---------- Video call token start ----------
 def livekit_token(room: str, user, ttl: int | None = None, admin: bool = False) -> str:
     """A LiveKit access token (HS256 JWT) for one identity in one room."""
     now = int(time.time())
@@ -228,6 +232,7 @@ def leave(user, call: Call, participant: CallParticipant, end_for_all: bool = Fa
     return call
 
 
+# ---------- Join a video call start ----------
 def join_token(user, call: Call, participant: CallParticipant) -> dict:
     """A fresh LiveKit token: after accepting, and again on every reconnect."""
     with transaction.atomic():
@@ -326,3 +331,7 @@ def call_payload(call: Call) -> dict:
             {"user": user_brief(p.user), "state": p.state} for p in call.participants.select_related("user").order_by("id")
         ],
     }
+
+# ========================================================================
+# VIDEO CALL END
+# ========================================================================

@@ -1,3 +1,6 @@
+# ========================================================================
+# LIVE UPDATES START
+# ========================================================================
 """Live updates to signed-in devices over the WebSocket (Django Channels).
 
 Each user's sockets join the group `user.<id>`. Only the server decides which users
@@ -37,3 +40,7 @@ def send_to_users(user_ids, kind: str, payload: dict) -> None:
     if not ids:
         return
     transaction.on_commit(lambda: _send(ids, kind, payload))
+
+# ========================================================================
+# LIVE UPDATES END
+# ========================================================================

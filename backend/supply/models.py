@@ -1,3 +1,6 @@
+# ========================================================================
+# STOCK & PURCHASING: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.db.models import Q
 
@@ -188,3 +191,7 @@ class StockMovement(models.Model):
             models.UniqueConstraint(fields=["source_type", "source_id", "source_line", "kind"], name="stock_movement_once"),
         ]
         indexes = [models.Index(fields=["business", "item", "location"])]
+
+# ========================================================================
+# STOCK & PURCHASING: DATABASE TABLES END
+# ========================================================================

@@ -1,3 +1,6 @@
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -10,3 +13,7 @@ urlpatterns = [
     path("finance/summary/", views.summary),
     path("orders/<int:order_id>/profitability/", views.order_profitability),
 ]
+
+# ========================================================================
+# CASHBOOK, EXPENSES & PROFIT: API ADDRESSES END
+# ========================================================================

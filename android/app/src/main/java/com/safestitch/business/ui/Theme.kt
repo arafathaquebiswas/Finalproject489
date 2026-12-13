@@ -7,6 +7,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
+// ========================================================================
+// THEME START
+// Colours of the app.
+// ========================================================================
+
 private val Navy = Color(0xFF1F4E79)
 
 private val Light = lightColorScheme(
@@ -52,3 +57,7 @@ object StatusColors {
 fun SafeStitchTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Dark else Light, content = content)
 }
+
+// ========================================================================
+// THEME END
+// ========================================================================

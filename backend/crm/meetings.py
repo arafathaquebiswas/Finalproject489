@@ -1,3 +1,6 @@
+# ========================================================================
+# MEETINGS START
+# ========================================================================
 """Meeting bookings: requests, booking, conflicts, rescheduling, outcomes and reminders."""
 
 from datetime import timedelta
@@ -301,3 +304,7 @@ def send_reminders(now=None) -> int:
                 locked.save(update_fields=["reminder_sent_at"])
                 sent += 1
     return sent
+
+# ========================================================================
+# MEETINGS END
+# ========================================================================

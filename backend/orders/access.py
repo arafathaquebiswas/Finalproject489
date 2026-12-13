@@ -1,3 +1,6 @@
+# ========================================================================
+# CATALOGUE & ORDERS: WHO MAY SEE WHAT START
+# ========================================================================
 from core.access import Cap, business_ids
 
 from .models import Order
@@ -14,3 +17,7 @@ def order_qs(user):
 
 def can_view_order(user, order_id: int) -> bool:
     return order_qs(user).filter(pk=order_id).exists()
+
+# ========================================================================
+# CATALOGUE & ORDERS: WHO MAY SEE WHAT END
+# ========================================================================

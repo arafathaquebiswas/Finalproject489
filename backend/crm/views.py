@@ -1,3 +1,6 @@
+# ========================================================================
+# BUYERS & MEETINGS: API: REQUESTS FROM THE APP START
+# ========================================================================
 from django.db import transaction
 from django.db.models import Q
 from rest_framework.decorators import api_view
@@ -129,6 +132,7 @@ def buyer_detail(request, account_id):
     return Response(result)
 
 
+# ---------- Buyer notes start ----------
 @api_view(["POST"])
 def buyer_notes(request, account_id):
     user = request.user
@@ -153,6 +157,7 @@ def buyer_notes(request, account_id):
     return Response({"id": note.id}, status=201)
 
 
+# ---------- Buyer login start ----------
 @api_view(["POST"])
 def buyer_customer_login(request, account_id):
     """Create a customer sign-in for this buyer. The temporary password is shown once."""
@@ -239,3 +244,7 @@ def meeting_conflicts(request):
         account = get_or_404(account_qs(user), pk=account_id)
         ids |= set(User.objects.filter(buyer_id=account.buyer_id).values_list("id", flat=True))
     return Response({"conflicts": meetings.find_conflicts(user, ids, starts, ends, exclude_id=request.data.get("exclude"))})
+
+# ========================================================================
+# BUYERS & MEETINGS: API: REQUESTS FROM THE APP END
+# ========================================================================

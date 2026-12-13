@@ -24,6 +24,11 @@ import com.safestitch.business.SafeStitchApp
 import com.safestitch.business.data.body
 import kotlinx.coroutines.launch
 
+// ========================================================================
+// PHONE NOTIFICATIONS START
+// Notifications on the phone and optional push.
+// ========================================================================
+
 /** Phone notifications. The in-app inbox always has the same entries, with or without them. */
 object Notifier {
     val categories = listOf(
@@ -147,3 +152,7 @@ class PushService : FirebaseMessagingService() {
         graph.scope.launch { graph.refreshCounts() }
     }
 }
+
+// ========================================================================
+// PHONE NOTIFICATIONS END
+// ========================================================================

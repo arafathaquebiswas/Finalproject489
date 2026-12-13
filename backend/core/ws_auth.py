@@ -1,3 +1,6 @@
+# ========================================================================
+# LIVE CONNECTION SIGN IN START
+# ========================================================================
 """WebSocket sign-in: the same Bearer token as the REST API, sent as a header.
 
 Tokens are never accepted in the query string, so they do not end up in access logs.
@@ -27,3 +30,7 @@ class TokenAuthMiddleware(BaseMiddleware):
                     raw = parts[1]
         scope["user"] = await _user_for(raw) if raw else AnonymousUser()
         return await super().__call__(scope, receive, send)
+
+# ========================================================================
+# LIVE CONNECTION SIGN IN END
+# ========================================================================

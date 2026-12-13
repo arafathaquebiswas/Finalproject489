@@ -1,3 +1,6 @@
+# ========================================================================
+# COMPANY, USERS & ACCESS: API START
+# ========================================================================
 """Shared API helpers: errors, parameter parsing, business scoping, JSON formatting."""
 
 import datetime as dt
@@ -149,3 +152,7 @@ def user_brief(user):
     if user is None:
         return None
     return {"id": user.id, "username": user.username, "name": user.label}
+
+# ========================================================================
+# COMPANY, USERS & ACCESS: API END
+# ========================================================================

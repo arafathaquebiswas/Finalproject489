@@ -1,3 +1,6 @@
+# ========================================================================
+# MONEY (DECIMAL) START
+# ========================================================================
 """Decimal money and quantity helpers.
 
 Rounding policy (documented in docs/BUSINESS-RULES.md):
@@ -68,3 +71,7 @@ def QtyField(**kwargs):
     kwargs.setdefault("max_digits", 14)
     kwargs.setdefault("decimal_places", 3)
     return models.DecimalField(**kwargs)
+
+# ========================================================================
+# MONEY (DECIMAL) END
+# ========================================================================

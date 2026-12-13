@@ -21,6 +21,11 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
+// ========================================================================
+// SERVER CONNECTION START
+// Sending requests to the server and reading its answers.
+// ========================================================================
+
 /** A failed API call. status 0 means the server could not be reached. */
 class ApiException(
     val status: Int,
@@ -174,3 +179,7 @@ class ApiClient(
         }
     }
 }
+
+// ========================================================================
+// SERVER CONNECTION END
+// ========================================================================

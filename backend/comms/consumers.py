@@ -1,3 +1,6 @@
+# ========================================================================
+# LIVE CONNECTION (WEBSOCKET) START
+# ========================================================================
 """The single WebSocket each signed-in device keeps open.
 
 The socket joins only its own user's group; the server decides what is sent there, so
@@ -73,3 +76,7 @@ class EventsConsumer(AsyncJsonWebsocketConsumer):
 
         with transaction.atomic():
             send_to_users(others, "thread.typing", {"thread": thread.id, "user": {"id": self.user.id, "name": self.user.label}})
+
+# ========================================================================
+# LIVE CONNECTION (WEBSOCKET) END
+# ========================================================================

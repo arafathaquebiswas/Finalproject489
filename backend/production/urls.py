@@ -1,3 +1,6 @@
+# ========================================================================
+# PRODUCTION & DISPATCH: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -11,3 +14,7 @@ urlpatterns = [
     path("orders/<int:order_id>/shipments/", views.order_shipments),
     path("orders/<int:order_id>/returns/", views.order_returns),
 ]
+
+# ========================================================================
+# PRODUCTION & DISPATCH: API ADDRESSES END
+# ========================================================================

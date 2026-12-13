@@ -1,3 +1,6 @@
+# ========================================================================
+# EXCEL EXPORTS START
+# ========================================================================
 """Excel (.xlsx) exports.
 
 - Numbers are written as numbers and dates as dates, so the file can be totalled and
@@ -218,3 +221,7 @@ def dataset_workbook(dataset) -> bytes:
         put(ws, r, len(dataset.columns) + 2, "; ".join(row.errors) if row.errors else None)
     ws.freeze_panes = "B2"
     return to_bytes(wb)
+
+# ========================================================================
+# EXCEL EXPORTS END
+# ========================================================================

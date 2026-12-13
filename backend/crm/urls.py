@@ -1,3 +1,6 @@
+# ========================================================================
+# BUYERS & MEETINGS: API ADDRESSES START
+# ========================================================================
 from django.urls import path
 
 from . import views
@@ -12,3 +15,7 @@ urlpatterns = [
     path("meetings/<int:meeting_id>/", views.meeting_detail),
     path("meetings/<int:meeting_id>/<str:action>/", views.meeting_action),
 ]
+
+# ========================================================================
+# BUYERS & MEETINGS: API ADDRESSES END
+# ========================================================================

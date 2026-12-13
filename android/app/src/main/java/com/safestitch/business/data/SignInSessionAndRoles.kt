@@ -13,6 +13,11 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+// ========================================================================
+// SIGN-IN SESSION & ROLES START
+// Saved sign-in, the signed-in person, roles and permissions.
+// ========================================================================
+
 /**
  * What the phone remembers between launches. The sign-in token is encrypted with a key that
  * lives in the Android Keystore and never leaves the device; app backups are disabled.
@@ -196,3 +201,7 @@ data class Me(
         }
     }
 }
+
+// ========================================================================
+// SIGN-IN SESSION & ROLES END
+// ========================================================================

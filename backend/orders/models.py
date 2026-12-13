@@ -1,3 +1,6 @@
+# ========================================================================
+# CATALOGUE & ORDERS: DATABASE TABLES START
+# ========================================================================
 from django.db import models
 from django.db.models import Q
 
@@ -130,3 +133,7 @@ class OrderEvent(models.Model):
 
     class Meta:
         ordering = ["id"]
+
+# ========================================================================
+# CATALOGUE & ORDERS: DATABASE TABLES END
+# ========================================================================
