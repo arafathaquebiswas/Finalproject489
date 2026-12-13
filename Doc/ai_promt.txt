@@ -116,4 +116,4 @@ Throughout this project, I learned how different components of a mobile applicat
 
 I also learned that successful compilation and passing automated tests do not always guarantee that an application will work correctly on a physical device.
 
-I take responsibility for reviewing my submission, understanding its functionality and explaining the implementation during evaluation.
+I take responsibility for reviewing my submission, understanding its functionality and explaining the implementation during evaluation..
