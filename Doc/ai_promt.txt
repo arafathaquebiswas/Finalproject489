@@ -3,117 +3,358 @@ Name: Arafat Haque Biswas
 Student ID: 24241325
 Course: CSE489 – Mobile App Development
 Project: SafeStitch Business
-1. My understanding of the project
-The idea of SafeStitch Business came from my interest in developing an application that could solve some practical problems faced by garment companies. Before working on the implementation, I researched how garment businesses operate, how different employees perform their responsibilities and how business management and employee safety could be connected within a single application.
+AI Tools: Claude Code and ChatGPT
+1. How I approached my project
+Before starting my project, I spent some time researching how garment companies manage their daily activities and what kind of problems employees and management face. I wanted to develop something that could be practically useful in the garment industry.
 
-I identified the features that I wanted to include and considered how they would communicate with each other. For example, an order should be connected with production, stock, delivery, invoices and payments. Similarly, equipment registration should be connected with QR scanning, inspections and safety reports.
+I selected the features according to my understanding and planned how different modules should communicate with each other. I wanted to include business management, employee management, production, financial management and factory safety within a single application.
 
-I also considered situations where employees might have limited internet connectivity inside a factory.
-2. My understanding of the architecture
-My understanding of the project architecture is divided into the following parts.
-- Frontend: Kotlin and Jetpack Compose for Android screens and user interactions.
-- Backend: Django for business logic, authentication and data processing.
-- Database: Storage and management of business and safety records.
-- API: Communication between the Android application and the backend.
-- Offline storage: Saving pending records locally when the internet is unavailable.
-- Synchronization: Sending pending records when connectivity returns.
-- WebSocket: Real-time communication and updates.
-- Role-based access: Controlling which features each user can access.
-I used AI to clarify technical concepts, understand implementation approaches, generate and revise code, investigate errors and assist with testing.
-3. Examples of learning and understanding prompts
-The following are reconstructed study prompts based on my project. They are illustrative examples and are separate from my original recorded prompts.
-Prompt 01 – Project architecture
-I have planned a garment business management and safety application using Kotlin, Jetpack Compose and Django. I understand the responsibilities of the frontend and backend, but I want to understand how the different components communicate with each other. Explain the complete data flow using an example from my project.
+During development, I used AI to understand technical concepts, explore implementation approaches, generate and modify code, identify errors and find possible solutions.
 
-Prompt 02 – Database design
-I have identified the main entities such as users, businesses, buyers, orders, products, invoices, equipment and inspections. Explain how I should determine the relationships between these entities and where foreign keys are necessary.
+Sometimes the suggestions worked on the first attempt. However, in many cases, I had to explain the same problem several times. Even after four or five attempts, some problems remained unresolved.
+2. Reconstructed prompts and follow-up questions
+Project planning and architecture
+Prompt 01
 
-Prompt 03 – Role-based access
-My application has five different user roles with different responsibilities. I understand that each role should have different permissions. Explain why checking permissions only on the Android application is insufficient and how Django should verify them.
+I have decided to develop a garment business management application with employee safety features. I have already selected the main features. I want to understand how I can organize these features properly without making the project unnecessarily complicated.
 
-Prompt 04 – API communication
-When a user submits an order from the Android application, I want to understand what happens from the moment the submit button is pressed until the information is stored in the server database.
+Prompt 02
 
-Prompt 05 – Authentication
-I understand the basic login process using a username and password. Explain how token-based authentication works after login and how the application remembers the current user when it is reopened.
+I am planning to use Kotlin and Jetpack Compose for the frontend and Django for the backend. Explain how these two parts will communicate with each other using a simple example from my project.
 
-Prompt 06 – Offline functionality
-Factory employees may not always have an internet connection. My plan is to save inspection records locally and send them to the server later. Explain how this process works and what problems I should consider.
+Prompt 03
 
-Prompt 07 – Offline synchronization
-Suppose an inspector submits an inspection without internet and later reconnects. How can I prevent the same inspection from being submitted twice if synchronization is repeated?
+I understand the basic client-server architecture, but I am confused about where I should keep the business logic. Should calculations related to orders, payments and stock be handled by Android or Django?
 
-Prompt 08 – QR code scanning
-My intention is to assign a unique QR code to each piece of equipment. Explain how the scanner reads the QR code, identifies the equipment and retrieves its information from the database.
+Prompt 04
 
-Prompt 09 – QR scanning follow-up
-I understand how QR scanning is supposed to work, but it is behaving differently on the emulator and my physical phone. Explain what could cause this difference and how I can identify the actual problem.
+Explain the folder structure with my project as an example. I want to understand the responsibilities of each folder before making further changes.
 
-Prompt 10 – Equipment inspection
-After scanning equipment, an inspector should receive the appropriate checklist. Explain how equipment, checklist questions, inspection answers and photographic evidence should be related in the database.
+Prompt 05
 
-Prompt 11 – Hazard reporting
-My plan is to allow employees to report unsafe conditions with photographs. Explain how I can maintain the reporting, assignment, correction and verification stages while keeping the previous records available.
+I understand the basic architecture now, but I am still confused about how data moves from the user interface to the database and returns to the application. Explain it step by step.
+Database design and relationships
+Prompt 06
 
-Prompt 12 – Order management
-I want to understand how a confirmed buyer order should affect production, available stock, delivery and invoicing. Explain the sequence using a simple garment order example.
+I have identified users, businesses, buyers, orders, products, invoices, employees and equipment as separate entities. Explain how I can establish relationships between them.
 
-Prompt 13 – Inventory management
-If a company purchases the same material at different prices, how should the average cost be calculated? Explain with an example and show how production consumption affects the remaining stock.
+Prompt 07
 
-Prompt 14 – Financial calculations
-I understand that receiving a payment and generating an invoice are different activities. Explain how invoices, outstanding payments, expenses, cash balance and profit are connected.
+One business can have multiple employees and buyers. At the same time, a buyer can place multiple orders. How should I represent these relationships in my database?
 
-Prompt 15 – Real-time messaging
-I have included communication between buyers and employees. Explain how WebSocket connections work and how they are different from regular API requests in a messaging application.
+Prompt 08
 
-Prompt 16 – Video calling
-Explain how LiveKit establishes a connection between two users and what responsibilities are handled by the Android application and the backend during a video call.
+I am confused about whether order information and individual order items should be stored in the same table. Explain with a practical example.
 
-Prompt 17 – Notifications
-I want to understand the difference between in-app notifications, WebSocket updates and Firebase push notifications. Explain which one is suitable when the application is closed.
+Prompt 09
 
-Prompt 18 – Excel integration
-A garment company may already maintain business records in Excel. Explain how uploaded Excel records can be validated before inserting them into the database and how duplicate records can be handled.
+Suppose an employee leaves the company. I do not want previous inspections, transactions or reports to disappear. How should I handle this situation?
 
-Prompt 19 – Jetpack Compose
-I understand that Jetpack Compose updates the interface when the state changes. Explain recomposition, state management and how unnecessary updates can be avoided using my dashboard as an example.
+Prompt 10
 
-Prompt 20 – Debugging
-The application displays a successful submission message, but the information is missing from the server database. Explain how I can trace the problem through the user interface, API request, backend validation and database operation.
+Explain my database relationships again using an ER diagram concept. I want to understand where primary keys and foreign keys are being used and why.
+Login and role-based access
+Prompt 11
 
-Prompt 21 – Physical device testing
-Some features are working on the emulator but behaving differently on my Redmi Note 13. Explain how Android permissions, camera hardware, network settings and device-specific behaviour can affect the application.
+I want different users to access different features according to their responsibilities. Explain how role-based access control should work in my application.
 
-Prompt 22 – Indoor location limitations
-I tried to implement indoor navigation, but the direction arrow rotates while the actual position remains almost unchanged. Explain why GPS and mobile sensors may be unreliable inside a building and what limitations I should consider.
+Prompt 12
 
-Prompt 23 – Testing
-Explain the difference between unit testing, integration testing and physical device testing. Which parts of my application require manual testing even if all automated tests pass?
+I understand how to hide options from the user interface, but how can I make sure that unauthorized users cannot access restricted information through the backend?
 
-Prompt 24 – Architecture review
-Explain the complete architecture of my project using one practical example where an employee reports a hazard offline, reconnects to the internet and an authorized employee receives the report for verification.
+Prompt 13
 
-Prompt 25 – Code understanding
-Explain the responsibilities of the important Kotlin and Django files in my project. I want to understand how they are connected, why they are separated and what could happen if I modify a particular function.
+The login page is showing an incorrect password message. How can I understand whether the problem is related to my input, the server connection or authentication?
 
-4. Difficulties I faced while using AI
-During development, I realized that AI-generated suggestions did not always work as expected. Sometimes I had to explain the same problem four or five times before getting a useful solution.
+Prompt 14
 
-For example, QR scanning, offline synchronization and live location tracking required several attempts. Some solutions worked on the emulator but failed on my physical device.
+I checked the password again, but I am still confused. Explain the complete login process and what information is being sent to the server.
 
-There were also situations where I reached the AI usage limit before solving a problem. Even after several attempts, I could not achieve reliable indoor live location tracking, so I decided to exclude it from the final application.
+Prompt 15
 
-These experiences helped me understand the importance of checking the actual behaviour of an application instead of depending entirely on generated solutions.
-5. My contribution and AI assistance
-The project idea, research, feature selection, requirements, practical testing and final decisions were my responsibilities.
+Can you help me understand how demo accounts work? I want to check each role separately on my physical phone without entering the credentials repeatedly.
 
-I used Claude Code for implementation assistance, source code generation, debugging and testing. I used ChatGPT mainly to understand technical concepts, improve my prompts, investigate problems and prepare documentation.
+Actual experience: In one case, I mistakenly entered part of the password label along with the password. I initially thought there was an authentication problem. After checking the input, I understood my mistake.
+Android development and user interface
+Prompt 16
 
-Whenever something did not work according to my requirements, I described the problem again, reviewed the suggested changes and tested the application.
-6. Final reflection
-Throughout this project, I learned how different components of a mobile application communicate with each other and how business requirements are converted into technical features.
+I understand the basic concept of Jetpack Compose, but I want to understand how the screen automatically updates when information changes.
 
-I also learned that successful compilation and passing automated tests do not always guarantee that an application will work correctly on a physical device.
+Prompt 17
 
-I take responsibility for reviewing my submission, understanding its functionality and explaining the implementation during evaluation..
+Explain the difference between remember, rememberSaveable and ViewModel using an example from my application.
+
+Prompt 18
+
+I want the dashboard to display different information for different users. How can I organize the dashboard without creating unnecessary duplicate screens?
+
+Prompt 19
+
+Some information is not updating immediately after submitting a form. Explain how I can determine whether the problem is related to the application state or the server response.
+
+Prompt 20
+
+The previous explanation was difficult for me to understand. Explain the same thing using a simple example where I add a new buyer and return to the buyer list.
+Buyer management, orders and production
+Prompt 21
+
+According to my understanding, a buyer can have multiple meetings and orders. Explain how I can maintain their previous communication and order history properly.
+
+Prompt 22
+
+Suppose two meetings are scheduled at the same time. How should the application identify the conflict before confirming the meeting?
+
+Prompt 23
+
+I want to understand the complete process from receiving a buyer order to completing production and delivery. Explain which information changes at each stage.
+
+Prompt 24
+
+If a buyer changes the quantity after confirming an order, how can I maintain the previous order information without losing the modification history?
+
+Prompt 25
+
+Suppose an order contains 1,000 garments, but only 600 garments have been produced. How should the remaining quantity and production progress be calculated?
+Inventory and financial management
+Prompt 26
+
+I have planned to maintain purchasing and inventory information separately. Explain how purchasing raw materials should automatically affect available stock.
+
+Prompt 27
+
+I purchased the same material at two different prices. Explain how the average purchasing cost should be calculated using a numerical example.
+
+Prompt 28
+
+I am still confused about the difference between available stock, purchased stock and consumed stock. Explain using a garment production example.
+
+Prompt 29
+
+Suppose a buyer pays only half of an invoice. How should the paid amount, outstanding balance and payment history be maintained?
+
+Prompt 30
+
+I understand that sales and profit are different. Explain how production costs, purchasing expenses, employee expenses and other business costs affect the final profit.
+QR code and barcode scanning
+Prompt 31
+
+My plan is to assign a unique QR code to every piece of safety equipment. Explain how scanning a QR code should identify the correct equipment.
+
+Prompt 32
+
+The QR scanner is opening, but it is not detecting the QR code properly. Is this related to the camera, scanning library or emulator?
+
+Prompt 33
+
+I still cannot scan the QR code. I am showing the QR code in front of the camera, but nothing is happening. Explain why this might happen.
+
+Prompt 34
+
+Now I understand that the emulator camera behaves differently. How can I properly test the scanner on my physical Android phone?
+
+Prompt 35
+
+When I scan a random QR code, the application is not giving a proper response. How should the application handle an unknown QR code?
+
+Prompt 36
+
+QR scanning is working in some situations, but what about normal barcodes? Explain why one format might work while another format fails.
+
+Prompt 37
+
+What should happen if a user refuses camera permission? I want to understand how the application can handle this situation without crashing.
+
+Actual experience: QR scanning took almost a week of repeated investigation. Testing on my Redmi Note 13 identified additional problems with barcode detection, unrelated QR codes and camera permissions. Claude helped correct these problems, and scanning eventually worked on my phone.
+Equipment inspection and hazard reporting
+Prompt 38
+
+After scanning equipment, I want inspectors to receive the correct inspection checklist. Explain how the checklist should be connected to the equipment type.
+
+Prompt 39
+
+I want inspectors to attach photographic evidence during inspections. Explain how photographs can be connected to a particular inspection record.
+
+Prompt 40
+
+If an inspection photograph is missing from the device, how should the application handle it while maintaining the original inspection information?
+
+Prompt 41
+
+An employee should be able to report an unsafe condition without having inspection responsibilities. Explain how I can separate employee reporting from inspector verification.
+
+Prompt 42
+
+I want to maintain the complete history of a hazard from reporting until final verification. Explain how the status should change at each stage.
+Offline functionality and synchronization
+Prompt 43
+
+Internet connectivity may be unavailable inside a garment factory. I want employees to complete inspections even when there is no internet. Explain how local storage can help.
+
+Prompt 44
+
+I understand that the information can be saved locally, but how will the application know which records have already been uploaded and which are still pending?
+
+Prompt 45
+
+Suppose I submit an inspection while Wi-Fi is turned off and close the application. Will the information remain available when I open the application again?
+
+Prompt 46
+
+What happens if the internet disconnects while uploading an inspection photograph? Explain how the application should handle an incomplete upload.
+
+Prompt 47
+
+I am still confused about synchronization. Suppose the server receives the information, but the phone does not receive confirmation. How can I prevent duplicate records?
+
+Prompt 48
+
+How can I properly test offline functionality on my actual phone? I want to check whether the information is really saved instead of depending only on the success message.
+
+Actual experience: Offline functionality required repeated testing. During physical device testing, I also discovered that a reopened form could display “Recorded” even when the server had saved nothing. This showed me why checking the actual stored information was important. Offline inspections with photographs were eventually tested successfully.
+Live location and indoor navigation
+Prompt 49
+
+I want employees to identify their nearest emergency exit using a floor layout provided by the administrator. Explain how indoor positioning could work.
+
+Prompt 50
+
+I can see the floor layout, but I cannot see the current movement properly. Why is the location not updating when I move?
+
+Prompt 51
+
+The direction arrow is rotating 360 degrees, but the current position is not moving forward or backward. Explain why this is happening.
+
+Prompt 52
+
+It appears to work on the emulator, but I am still facing problems on my physical phone. Can you explain the limitations of indoor GPS and mobile sensors?
+
+Prompt 53
+
+Even after trying different approaches, the movement is still unreliable. What are the practical limitations of implementing accurate indoor navigation without additional hardware?
+
+Actual experience: This was one of the most difficult features in my project. Several approaches were attempted, including step counting. Although some demonstrations worked on the emulator, I could not achieve reliable indoor movement on my phone. Therefore, I decided to exclude this feature from the final application.
+Communication and notifications
+Prompt 54
+
+I understand how normal API requests work, but for messaging I don't want users to refresh the application every time. How does WebSocket maintain a continuous connection?
+
+Prompt 55
+
+I want to understand how video calling works between two users. How does the other person receive the call, and how are both users connected through LiveKit?
+
+Prompt 56
+
+What is the difference between normal in-app notifications and Firebase notifications? Do I need Firebase if the application is already running?
+Prompt 57
+
+Many garment companies maintain their information in Excel. Explain how Excel records should be validated before importing them into the application and how incorrect information can be identified.
+
+Prompt 58
+
+I am receiving a Gradle error saying that the debug keystore file was not found. Explain what this file is, why Android requires it and how I can resolve the problem.
+
+Prompt 59
+
+The automated tests are passing, but I am finding problems on my physical phone. Why are these problems not detected during automated testing, and how should I investigate them?
+
+Prompt 60
+
+Explain the complete architecture of my project once again using a practical example. Start from an employee submitting a hazard report offline and finish with an authorized person receiving, reviewing and verifying the report. Include the Android application, local database, API, Django backend and notification system.
+
+Prompt 61
+
+I have already checked the calling feature using my phone and emulator. How can I properly test the same feature using two different physical phones?
+
+Prompt 62
+
+Please explain the complete process again. When I call another user, how does the other phone receive the incoming call, and how do both users join the same video session?
+
+Prompt 63
+
+Now the video call is working on another physical phone as well. What other things should I check to confirm that calling, receiving, ending and reconnecting work properly?
+
+Problem I faced
+
+Initially, video calling required additional investigation and testing. I also needed to understand how the calling server, user accounts, internet connection and device permissions worked together.
+
+At first, I tested the video calling feature between my physical phone and the Android emulator. Later, I tested it using another physical phone as well.
+
+After further troubleshooting, I was able to make a successful video call between two physical phones.
+
+This was an important improvement because I could finally check the feature in a more practical situation.
+
+Additional testing is still required for different network conditions, interrupted calls and other calling scenarios.
+
+Prompt 64
+
+What is the difference between an in-app notification and a Firebase push notification? Why might I receive notifications when the application is open but face problems when it is closed?
+
+Prompt 65
+
+Many garment companies already maintain their records in Excel. How can I import Excel information without inserting incorrect or duplicate records into my database?
+
+Development experience
+
+Excel uploading, posting and chart generation were tested successfully.
+
+In-app notifications also worked during testing. However, external push notifications still required Firebase configuration.
+
+Status: Excel and in-app notifications working. Firebase push notifications incomplete.
+
+Prompt 66
+
+I am getting a Gradle error saying that the debug keystore file was not found. I do not understand why this is happening. What is this file used for, and how can I solve the problem?
+
+Prompt 67
+
+My automated tests are passing, but I am still finding problems when I use the application on my phone. Why are these problems not appearing during automated testing? Please help me check the complete workflow and understand where the problems are coming from.
+
+Problem I faced
+
+I encountered several development and build-related problems, including missing keystore files, script permission errors and running commands from the wrong project directory.
+
+Sometimes I initially thought the problem was related to the code. Later, I discovered that the problem was caused by my development environment or my own input.
+
+I learned that providing the complete error message was much more helpful than simply saying that something was not working.
+
+Status: Debug build problems resolved. Signed release configuration remained incomplete in my earlier testing records.
+
+3. Problems I faced during development
+One of the biggest problems I faced was that AI sometimes misunderstood my requirements. In some situations, I also could not explain exactly what I wanted.
+
+Initially, I used to write short prompts such as “not working” or “check the problem.” Later, I realized that providing the exact error message, explaining the expected behaviour and describing what was happening on my phone produced better results.
+
+For some features, I followed the same process four or five times. I explained the problem, reviewed the suggested changes, installed the application again and tested it. Sometimes one problem was solved while another problem appeared.
+
+There were also several occasions when my Claude usage limit was reached before I could finish solving a problem. I had to wait and continue later.
+
+My MacBook sometimes froze when Android Studio, the emulator, the Django server and other development tools were running together. I also experienced storage problems while testing multiple devices.
+4. Testing and understanding
+I spent almost three weeks working on this project. During this period, I tested different features on both the Android emulator and my Redmi Note 13.
+
+On 11 December, physical device testing identified 17 problems that had not been discovered through the emulator and automated tests.
+
+The project testing records included:
+- 31 Android unit tests.
+- 50 backend tests.
+- Physical device testing.
+- Role-based access testing.
+- Offline inspection testing.
+- QR and barcode testing.
+Some features remained partially tested or incomplete, including indoor navigation, push notifications, video calling between two physical phones and certain purchasing and financial workflows.
+5. My contribution and use of AI
+The project idea, research, feature selection, requirements and decisions regarding which features to include were my responsibilities.
+
+I mainly used Claude Code through VS Code on my MacBook. Claude generated most of the implementation code and assisted with backend development, database migrations, debugging, testing and documentation.
+
+I used ChatGPT to understand technical concepts, clarify errors, improve my prompts and prepare documentation.
+
+Whenever I faced difficulties, I tried to understand why a particular solution worked or failed. I also tested the application repeatedly and identified problems according to my original requirements.
+6. What I learned
+Before working on this project, my understanding of developing a complete Android application with a separate backend was limited.
+
+Through this project, I developed a better understanding of application architecture, database relationships, API communication, authentication, offline synchronization, real-time communication and physical device testing.
+
+I also learned that AI-generated solutions can contain mistakes and require proper verification. Some problems were solved after several attempts, while others remained unresolved despite repeated efforts.
+
+I take responsibility for reviewing my final submission and explaining the features, architecture, implementation and limitations of my project during evaluation.
